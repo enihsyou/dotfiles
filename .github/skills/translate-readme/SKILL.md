@@ -1,8 +1,8 @@
 ---
-mode: 'edit'
-description: 'Translate README files from Chinese to English. Run with "Chat: Run Prompt" VSCode command.'
+name: translate-readme
+description: Translate README files from Chinese to English. Run with "Chat: Run Prompt" VSCode command.
+disable-model-invocation: true
 ---
-
 Your goal is to write README files for project directories in English.
 
 - Users will edit [README.zh-CN.md](../../README.zh-CN.md) in Chinese as the source. If the file is unchanged in the Git workspace, no action is needed.
