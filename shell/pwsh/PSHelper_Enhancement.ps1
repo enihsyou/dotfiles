@@ -96,6 +96,7 @@ function docker-pull-mirror {
                 # 避免再从源仓库 pull 一次（典型情况：源仓库不可达）。
                 Write-Host "==> Tagging $mirror as $Image"
                 & docker tag $mirror $Image
+                & docker rmi $mirror
                 if ($LASTEXITCODE -ne 0) {
                     throw "Pulled $mirror, but failed to tag it as $Image."
                 }
