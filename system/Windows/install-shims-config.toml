@@ -5,7 +5,7 @@ shim_repository = "enihsyou/shim_exectuable"
 
 # 前有 cmd 不支持 shell hook，只认系统环境变量
 # 后有 vscode 不加载 pwsh PROFILE，不能在运行时修改 PATH
-# 所以需要提前为开发工具设置一个默认版本，这部分已经从各个工具版本管理器交给 vfox shims 目录了
+# 所以需要提前为开发工具设置一个默认版本，SDK 目录由 ~/.vfox/sdks 提供
 # 这里列出的是其他想要添加到 PATH 的工具
 
 # ==============================================================================
@@ -21,6 +21,20 @@ sources = [
     "~/AppData/Local/Microsoft/WinGet/Packages/jqlang.jq_Microsoft.Winget.Source_8wekyb3d8bbwe/jq.exe",
     # iperf3 from winget
     "~/AppData/Local/Microsoft/WinGet/Packages/ar51an.iPerf3_Microsoft.Winget.Source_8wekyb3d8bbwe/iperf3.exe",
+    # WinGet 解压安装包的命令集中到这里，移除各自的 PATH 项
+    "~/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-7.1-full_build/bin/ffmpeg.exe",
+    "~/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-7.1-full_build/bin/ffplay.exe",
+    "~/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-7.1-full_build/bin/ffprobe.exe",
+    "~/AppData/Local/Microsoft/WinGet/Packages/orf.gping_Microsoft.Winget.Source_8wekyb3d8bbwe/gping.exe",
+    "~/AppData/Local/Microsoft/WinGet/Packages/pnpm.pnpm_Microsoft.Winget.Source_8wekyb3d8bbwe/pnpm.exe",
+    "~/AppData/Local/Microsoft/WinGet/Packages/lycheeverse.lychee_Microsoft.Winget.Source_8wekyb3d8bbwe/lychee-x86_64-pc-windows-msvc/lychee.exe",
+    "~/AppData/Local/Microsoft/WinGet/Packages/InfluxData.InfluxDB.Core_Microsoft.Winget.Source_8wekyb3d8bbwe/influxdb3.exe",
+    # SourceGit 依赖同目录 DLL，使用启动原程序的 shim，不能只链接 exe
+    "~/AppData/Local/Microsoft/WinGet/Packages/sourcegit-scm.SourceGit_Microsoft.Winget.Source_8wekyb3d8bbwe/SourceGit/SourceGit.exe",
+    # Ventoy 的程序要求提权，保留其原始 PATH 目录
+    # oh-my-posh 只有一个可执行文件，也无需单独占用 PATH
+    "~/AppData/Local/Programs/oh-my-posh/bin/oh-my-posh.exe",
+    "~/AppData/Roaming/Kero/bin/kero.exe",
     # hurl from winget - 从系统级别的环境变量降级到这里
     "~/AppData/Local/Programs/hurl/hurl.exe",
     # msys2 的 make 编译时启用了 --enable-nls，相比 ezwinports.make 额外支持本地化, 但同时也会将默认 shell 从 cmd 改为 sh
@@ -66,7 +80,7 @@ target = "~/.local/bin/git-bash.exe"
 
 [[shims]]
 # jadx-gui from winget
-source = "~/AppData/Local/Microsoft/WinGet/Packages/Skylot.jadx_Microsoft.Winget.Source_8wekyb3d8bbwe/jadx-gui-1.5.5.exe"
+source = "~/AppData/Local/Microsoft/WinGet/Packages/Skylot.jadx_Microsoft.Winget.Source_8wekyb3d8bbwe/jadx-gui-1.5.6.exe"
 target = "~/.local/bin/jadx-gui.exe"
 
 # ==============================================================================
