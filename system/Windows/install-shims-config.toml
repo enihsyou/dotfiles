@@ -37,6 +37,12 @@ sources = [
     "~/AppData/Roaming/Kero/bin/kero.exe",
     # hurl from winget - 从系统级别的环境变量降级到这里
     "~/AppData/Local/Programs/hurl/hurl.exe",
+    # PostgreSQL client
+    "~/AppData/Local/Programs/pgsql/bin/psql.exe",
+    "~/AppData/Local/Programs/pgsql/bin/pg_dump.exe",
+    "~/AppData/Local/Programs/pgsql/bin/pg_restore.exe",
+    "~/AppData/Local/Programs/pgsql/bin/pg_ctl.exe",
+    "~/AppData/Local/Programs/pgsql/bin/pg_config.exe",
     # msys2 的 make 编译时启用了 --enable-nls，相比 ezwinports.make 额外支持本地化, 但同时也会将默认 shell 从 cmd 改为 sh
     "C:/msys64/usr/bin/make.exe",
     # msys2 packages
