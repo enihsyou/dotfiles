@@ -180,16 +180,3 @@ Return:
 Never include credentials, authorization headers, environment-variable values,
 or complete dashboard JSON in the final response.
 """
-
-[mcp_servers.grafana]
-enabled = true
-command = "mcp-grafana"
-args = [
-    "--enabled-tools",
-    "search,datasource,dashboard,prometheus,influxdb,runpanelquery,rendering",
-]
-default_tools_approval_mode = "approve"
-
-[mcp_servers.grafana.env]
-GRAFANA_URL = "https://grafana.home.kokomi.site"
-GRAFANA_SERVICE_ACCOUNT_TOKEN_FILE = "C:/Users/enihsyou/.codex/privates/GRAFANA_SERVICE_ACCOUNT_TOKEN"
