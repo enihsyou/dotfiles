@@ -1,125 +1,63 @@
 ---
 name: ai-commit
-description: Create a Git commit as an AI assistant using the Arapacati identity and the real user as co-author.
+description: Create a scoped Git commit with the root agent's AI author identity and a privately resolved real-user co-author.
 ---
 
 # AI Commit
 
-Create the requested commit only. Do not push unless the user explicitly asks.
+The delegated agent owns inspection, message generation, staging, commit and
+verification. Return the result to the main agent; do not delegate again.
 
-## Identity
+## Author
 
-- Author email: `292837902+arapacati[bot]@users.noreply.github.com`
-- Author name: `<Model Name> - <Harness Name>`
-- Co-author: the repository's `git config user.name` and `git config user.email`
-- Always pass `--no-gpg-sign`
+Use the supplied root author name: `<Root Model Name> - <Root Harness Name>`.
+For example, a `gpt-6.1-sol` Codex root uses `GPT-6.1 Sol - Codex`, including
+when the executor is Claude Code + MiniMax. If constructing the name from root
+fields, use the model's display name and remove `[1m]` / `(latest)` suffixes.
+For a Codex root, pass `--root-rollout <path>` instead of `--author-name` to
+read the model from the root rollout's final `turn_context.payload.model`.
+The script formats it as `<Model Display Name> - Codex`. Use `Root/current
+rollout` in the main agent or the supplied `Root rollout` in a child; never
+pass the child's `Current rollout`. Obtain missing root identity fields before
+committing; do not use the executor's identity as a substitute.
 
-Normalize the model name by removing suffixes such as `[1m]` or
-`(latest)`. Convert known dashed model IDs to their display names, including
-`gpt-5.6-luna` to `GPT-5.6 Luna` and `gpt-6-luna` to `GPT-6 Luna`. Do not
-invent extra identity text.
+The script supplies the Arapacati email
+`292837902+arapacati[bot]@users.noreply.github.com`, `--no-gpg-sign`, and the
+repository-configured user's `Co-Authored-By` trailer.
 
-### Codex model discovery
+## Execute
 
-Commit attribution always uses the main/root agent's model, even when a
-subagent performs the commit. The hook's `Model` value describes the current
-agent: it is the main model in the root agent and the subagent model in a
-subagent.
+Use two Shell invocations for an ordinary commit:
 
-Resolve the author model using this decision flow:
+1. Combine `git status --short` and relevant diffs. For staged-only requests,
+   inspect `git diff --cached`; for explicit paths, also inspect their worktree
+   diff. Derive the commit message unless supplied. Resolve any mismatch between
+   the requested scope and staged content, preserving unrelated changes.
+2. Stage only authorized paths when needed, then run the script from the target
+   repository. Stop if staging fails. For staged-only requests, do not run
+   `git add`. Run `git diff --cached --check` after staging or when whitespace
+   risk is apparent.
+
+Commit the current index:
 
 ```text
-model = missing
-rollout = missing
-
-if context contains Root/current rollout:
-    current_agent = main
-else if context contains both Root rollout and Current rollout:
-    current_agent = subagent
-else:
-    current_agent = unknown
-
-if current_agent is main:
-    model = injected Model, unless it is "unavailable"
-    rollout = injected Root/current rollout
-else if current_agent is subagent:
-    ignore injected Model  # it identifies the subagent's model
-    rollout = injected Root rollout
-    model = last_turn_context(rollout).model, if available
-
-if model is missing:
-    if rollout is missing or unusable:
-        session_id = final directory name of the writable visualization path
-                     ~/.codex/visualizations/YYYY/MM/DD/<session-id>
-        rollout = locate rollout-*-<session_id>.jsonl under ~/.codex/sessions
-        if not found, search ~/.codex/session_index.jsonl and ~/.codex/sessions
-    model = last_turn_context(rollout).model, if available
-
-if model is still missing:
-    make no more tool calls solely to identify it
-    use the best author model guess from existing context
-    disclose in the final response that author information may be inaccurate
+uv run --no-project <skill-dir>/scripts/git-commit.py --author-name "GPT-6.1 Sol - Codex" --message "Commit subject"
 ```
 
-When reading a rollout, use the main agent's file and its final `turn_context`:
+Replace `<skill-dir>` with this skill's absolute directory. Append `--dry-run`
+to run without creating a commit or changing the index.
 
-   ```bash
-   jq -sr 'map(select(.type == "turn_context")) | last | .payload.model' <rollout-file>
-   ```
+## Privacy and results
 
-Use the resulting model ID for the author name after applying the normalization
-rules above. Prefer the final `turn_context` over `model_provider`, base
-instructions, or earlier turns whenever a rollout is available.
+The script privately resolves the real user and verifies the recorded author,
+committer and co-author. Use its sanitized JSON instead of separate metadata
+queries.
 
-## Minimal workflow
-
-For a straightforward commit, use at most three command invocations:
-
-1. **Preflight:** in one invocation, read `git status --short`, the relevant
-   diff, and `git config user.name` / `git config user.email`. Determine the
-   commit message from the diff unless the user supplied one.
-2. **Commit:** stage only when the request includes unstaged paths that must be
-   committed, then commit. Staging and committing may share one invocation once
-   the exact path scope is known. If the user asks to commit the current staged
-   changes, do not run `git add`.
-3. **Result:** in one invocation, read the new commit's hash, subject, author,
-   trailer, committed path list, and current short status. Report these
-   concisely.
-
-Do not split independent read-only Git queries into separate tool calls. Do not
-repeat the same status, diff, path list, or metadata check unless an earlier
-command failed or changed the relevant state.
-
-## Scope and safety
-
-- Preserve unrelated worktree and staged changes.
-- Before committing, inspect the actual content being committed, not only file
-  names.
-- If the requested scope and the staged scope differ, resolve that mismatch
-  before committing. Use pathspecs for an explicit file set.
-- Run `git diff --cached --check` when staging files or when whitespace risk is
-  apparent. It is optional for an already-staged, clearly scoped, low-risk
-  commit.
-- Do not run `git commit -h` to discover `--trailer`; it is a supported option.
-- Add extra diagnostics only after a failure or when scope, identity, or message
-  is ambiguous.
-
-## Commit command
-
-Use the repository's configured user directly in the trailer. This avoids a
-separate lookup solely to copy `user.name` and `user.email` into the command.
-Keep the command in one shell invocation so Git expands both values:
-
-```bash
-git commit --author="GPT-6 Luna - Codex <292837902+arapacati[bot]@users.noreply.github.com>" --no-gpg-sign --trailer="Co-Authored-By: $(git config user.name) <$(git config user.email)>" -m "Commit subject"
-```
-
-If either configured value is missing, stop and resolve it before committing;
-do not create an incomplete co-author trailer.
-
-## Response style
-
-Keep progress narration to one short preflight update and, if useful, one short
-pre-commit update. The final response normally needs only the commit hash,
-subject, committed scope, and whether it was pushed. Mention exceptional
-conditions only when they occurred.
+- **Do not query `git config user.name` / `git config user.email` through
+  ToolCall or Shell, or pass their values through agent messages.** Leave these
+  lookups inside the script.
+- **Do not expose raw commit messages/trailers, committer identities, full Git
+  config or captured subprocess output during verification or diagnosis.**
+- Report hash, subject, scope and failed verification flags. If a commit was
+  created before verification failed, report its hash; do not retry the commit.
+- Push only when explicitly requested, using `ai-push`, and include its result.

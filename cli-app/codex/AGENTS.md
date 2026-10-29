@@ -18,5 +18,6 @@
 
 ## Codex 必看
 
-- 仅 main agent：Git 提交/推送直接交给 `git-commit` Agent，分配任务时告知主 Agent 的模型，由其将该模型记录为提交的作者模型，并负责该流程中的技能读取和 Git 操作；其他涉及多轮分析和循环的 Git 操作，主代理先判断有必要自行完成，若无则交给 `gpt-6-luna xhigh` 子代理
-- 决定委派后，主代理不重复执行子代理负责的工作
+- 仅 main agent：Git 提交/推送直接委派。状态检查、`git diff`、差异分析、提交信息生成和结果核对均由执行代理独立完成；主代理不预先执行或重复这些操作。
+- T3 Code 中，先用 `orchestrator_capabilities` 查找 Claude Code provider 的 MiniMax 系列模型，再通过 `delegate_task` 委派；其他环境使用原生 `git-commit` Agent。指定 provider/model 不可用时报告受阻，不自行替换。
+- 委派任务一次给齐仓库绝对路径、提交范围、主 Agent 的模型与 Harness、完整 AI 作者名（Codex 也可传根 rollout 路径）、用户提供的提交信息（未提供则由执行代理生成）及是否允许推送。执行代理读取 `ai-commit` / `ai-push` 并负责完整流程。
