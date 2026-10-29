@@ -106,12 +106,16 @@ command failed or changed the relevant state.
 
 ## Commit command
 
-Use explicit resolved values rather than shell substitution in the final
-command:
+Use the repository's configured user directly in the trailer. This avoids a
+separate lookup solely to copy `user.name` and `user.email` into the command.
+Keep the command in one shell invocation so Git expands both values:
 
 ```bash
-git commit --author="GPT-6 Luna - Codex <292837902+arapacati[bot]@users.noreply.github.com>" --no-gpg-sign --trailer="Co-Authored-By: User Name <user@example.com>" -m "Commit subject"
+git commit --author="GPT-6 Luna - Codex <292837902+arapacati[bot]@users.noreply.github.com>" --no-gpg-sign --trailer="Co-Authored-By: $(git config user.name) <$(git config user.email)>" -m "Commit subject"
 ```
+
+If either configured value is missing, stop and resolve it before committing;
+do not create an incomplete co-author trailer.
 
 ## Response style
 
