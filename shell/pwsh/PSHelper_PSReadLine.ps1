@@ -75,7 +75,7 @@ Set-PSReadLineOption -ViModeIndicator Cursor
 
 #------------------------------- Set Themes OPEN -------------------------------
 
-# 环境变量来自 PSHelper_Environment.ps1 自定义脚本
+# 环境变量来自 PSHelper_Interactive.ps1
 if ($env:AppUseLightTheme -eq "1")
 {
     Set-PSReadLineOption -Colors @{

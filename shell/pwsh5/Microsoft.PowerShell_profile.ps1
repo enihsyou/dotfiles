@@ -13,7 +13,7 @@ Set-PSReadLineKeyHandler -Chord Ctrl+v -Function Paste
 Set-PSReadLineKeyHandler -Chord Ctrl+LeftArrow -Function BackwardWord
 Set-PSReadLineKeyHandler -Chord Ctrl+RightArrow -Function ForwardWord
 
-# 环境变量来自 PSHelper_Environment.ps1 自定义脚本
+# 环境变量由交互式 PowerShell 7 配置同步
 if ($env:AppUseLightTheme -eq '1') {
     Set-PSReadLineOption -Colors @{
         ContinuationPrompt = "#0000FF"
