@@ -9,16 +9,6 @@ $env:VISUAL = "code --wait"
 # 先禁用了看看哪里会出问题，或许是 git-delta
 #$env:PAGER = 'less.exe'
 
-# 检测当前 Windows 系统是否处于浅色模式
-$themeRegistryPath = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize"
-$AppUseLightTheme = ( Get-ItemProperty -Path $themeRegistryPath -ErrorAction SilentlyContinue ).AppsUseLightTheme ?? 0
-if ($env:AppUseLightTheme -ne $AppUseLightTheme) {
-    $env:AppUseLightTheme = $AppUseLightTheme
-    # 在 Codex unelevated sandbox 中有 ACL 限制无法写到用户级别，那么改当前进程就足够了
-    # 使用 [Environment]::SetEnvironmentVariable 修改 User 级别的动作单次耗时可能超过 8000ms，这里用非广播的方式
-    Set-ItemProperty -Path "HKCU:\Environment" -Name "AppUseLightTheme" -Value $AppUseLightTheme -ErrorAction SilentlyContinue
-}
-
 # redirect fnm_multishell directory
 # https://github.com/Schniz/fnm/issues/696#issuecomment-2768555244
 # 因为切换到 vfox，所以禁用了

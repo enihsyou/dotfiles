@@ -53,7 +53,7 @@ if (&term =~ 'xterm' || &term == 'win32') && &t_Co > 16
     let &t_te ..= "\e[0 q"  " cursor when vim exits
 endif
 
-" 环境变量来自 PSHelper_Environment.ps1 自定义脚本
+" 环境变量由交互式 PowerShell 配置同步
 if $AppUseLightTheme == '1'
     set background=light
 endif

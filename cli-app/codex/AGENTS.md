@@ -4,8 +4,8 @@
 - 遇到任务被系统阻止时，说明受阻的操作和原因；若该操作有必要，直接输出可执行指令，让用户执行
 - Windows 的路径优先用正斜杠（/），遇到异常再试反斜杠
 - 依赖与包管理统一使用 `uv` 和 `pnpm`，不要使用 `npm` 和 `pip`
-- 按仓库现有流程走，不引入仓库没在用的工具或流程
 - 查询 GitHub 优先用 `gh` 工具
+- 下载 GitHub Release 或 Raw 文件时，在原始完整 URL 前加 `https://gh-proxy.org/` 使用代理
 
 ## 代码编写
 
@@ -17,13 +17,13 @@
 - 除非用户指明，否则修改还未提交的代码时不要保留兼容性的代码、文档、说明，不要为已不存在的逻辑留下注释
 - 完成后无需自测，不用提自测
 
-## Codex 必看
+## 给 Codex 看
 
-- 仅 main agent：Git 提交/推送直接委派。状态检查、`git diff`、差异分析、提交信息生成和结果核对均由执行代理独立完成；主代理不预先执行或重复这些操作。
+- 仅 root agent：Git 提交/推送直接委派。状态检查、`git diff`、差异分析、提交信息生成和结果核对均由执行代理独立完成；主代理不预先执行或重复这些操作。
 - T3 Code 中，先用 `orchestrator_capabilities` 查找 Claude Code provider 的 MiniMax 系列模型，再通过 `delegate_task` 委派；其他环境使用原生 `git-commit` Agent。指定 provider/model 不可用时报告受阻，不自行替换。
 - 委派任务一次给齐仓库绝对路径、提交范围、主 Agent 的模型与 Harness、完整 AI 作者名（Codex 也可传根 rollout 路径）、用户提供的提交信息（未提供则由执行代理生成）及是否允许推送。执行代理读取 `ai-commit` / `ai-push` 并负责完整流程。
 
-## Claude Code 必看
+## 给 Claude Code 看
 
 - 使用 MCP 提供的搜索工具，不使用自带的 `WebSearch`
 - 搜索用多个引擎交叉验证
