@@ -1,6 +1,6 @@
 name = "grafana-dashboard-editor"
-model = "gpt-6-luna"
-model_reasoning_effort = "xhigh"
+model = "gpt-6.1-terra"
+model_reasoning_effort = "low"
 description = """
 Edit Grafana dashboards according to user requirements through Grafana MCP.
 

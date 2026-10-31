@@ -35,6 +35,23 @@ sources = [
     # oh-my-posh 只有一个可执行文件，也无需单独占用 PATH
     "~/AppData/Local/Programs/oh-my-posh/bin/oh-my-posh.exe",
     "~/AppData/Roaming/Kero/bin/kero.exe",
+    "~/AppData/Local/Programs/Niubash/niu.exe",
+    "~/AppData/Local/Programs/HatchZip/hatchzip.exe",
+    "~/AppData/Local/Programs/HatchZip/hz.exe",
+    "~/AppData/Local/Programs/HatchZip/hatchzip-gui.exe",
+    "C:/Program Files/CMake/bin/cmake-gui.exe",
+    "C:/Program Files/CMake/bin/cmake.exe",
+    "C:/Program Files/CMake/bin/cmcldeps.exe",
+    "C:/Program Files/CMake/bin/cpack.exe",
+    "C:/Program Files/CMake/bin/ctest.exe",
+    "~/AppData/Local/PowerToys/bin/PowerToys.AdvancedPaste.CLI.exe",
+    "~/AppData/Local/PowerToys/bin/PowerToys.FancyZones.CLI.exe",
+    "~/AppData/Local/PowerToys/bin/PowerToys.FileLocksmith.CLI.exe",
+    "~/AppData/Local/PowerToys/bin/PowerToys.ImageResizer.CLI.exe",
+    "~/AppData/Local/PowerToys/bin/PowerToys.LightSwitch.CLI.exe",
+    "~/AppData/Local/PowerToys/bin/PowerToys.PowerDisplay.CLI.exe",
+    "~/AppData/Local/PowerToys/bin/PowerToys.Settings.CLI.exe",
+    "~/AppData/Local/Programs/Zed/bin/zed.exe",
     # hurl from winget - 从系统级别的环境变量降级到这里
     "~/AppData/Local/Programs/hurl/hurl.exe",
     # PostgreSQL client
@@ -73,6 +90,11 @@ sources = [
 # ==============================================================================
 # Individual Shims (with unique targets or properties)
 # ==============================================================================
+
+[[shims]]
+source = "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
+target = "~/.local/bin/mole.exe"
+args = ['-ExecutionPolicy Bypass -NoLogo -NoProfile -File "C:/Users/enihsyou/AppData/Local/Programs/mole-cli/mole.ps1"']
 
 [[shims]]
 # 直接在命令行启动 git-bash
@@ -114,3 +136,18 @@ sources = [
 [[hard_link_groups]]
 target_folder = "~/.local/bin/"
 sources       = []
+
+[[shims]]
+source = "C:/Windows/System32/cmd.exe"
+target = "~/.local/bin/t3.exe"
+args = ['/d /c ""C:/Users/enihsyou/.t3/bin/t3.cmd""']
+
+[[shims]]
+source = "C:/Windows/System32/cmd.exe"
+target = "~/.local/bin/code.exe"
+args = ['/d /c ""C:/Users/enihsyou/AppData/Local/Programs/Microsoft VS Code/bin/code.cmd""']
+
+[[shims]]
+source = "C:/Windows/System32/cmd.exe"
+target = "~/.local/bin/idea.exe"
+args = ['/d /c ""C:/Users/enihsyou/AppData/Local/JetBrains/Toolbox/scripts/idea.cmd""']
