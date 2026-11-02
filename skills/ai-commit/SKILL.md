@@ -47,17 +47,11 @@ uv run --no-project <skill-dir>/scripts/git-commit.py --author-name "GPT-6.1 Sol
 Replace `<skill-dir>` with this skill's absolute directory. Append `--dry-run`
 to run without creating a commit or changing the index.
 
-## Privacy and results
+## Results
 
-The script privately resolves the real user and verifies the recorded author,
-committer and co-author. Use its sanitized JSON instead of separate metadata
-queries.
+The script resolves the real user and returns the recorded commit metadata.
 
-- **Do not query `git config user.name` / `git config user.email` through
-  ToolCall or Shell, or pass their values through agent messages.** Leave these
-  lookups inside the script.
-- **Do not expose raw commit messages/trailers, committer identities, full Git
-  config or captured subprocess output during verification or diagnosis.**
-- Report hash, subject, scope and failed verification flags. If a commit was
-  created before verification failed, report its hash; do not retry the commit.
+- Report hash, subject, Author and scope. Include other commit metadata or
+  diagnostic output when useful or requested. If a commit was created before
+  metadata collection failed, report its hash; do not retry the commit.
 - Push only when explicitly requested, using `ai-push`, and include its result.
