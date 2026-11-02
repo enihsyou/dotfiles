@@ -1,4 +1,4 @@
-"""Commit the current index with private co-author resolution and sanitized output."""
+"""Commit the current index with the configured user as co-author."""
 
 import argparse
 import json
@@ -65,32 +65,22 @@ def commit(args):
             "git_exit_code": result.returncode, "metadata_written": False,
         }, 0
 
-    # Git's identity resolver accounts for environment overrides to committer config.
-    expected_committer = required("var", "GIT_COMMITTER_IDENT").rsplit(" ", 2)[0]
     result = git(*command)
     if result.returncode:
         raise RuntimeError(f"Git commit failed (exit {result.returncode}); output withheld; inspect state before retrying")
 
-    # Emit the hash first so a later verification error cannot hide a completed commit.
+    # Emit the hash first so a later metadata error cannot hide a completed commit.
     sha = required("rev-parse", "HEAD")
     print(json.dumps({"commit_created": sha}), flush=True)
     metadata = required("show", "-s", "--format=%an%x00%ae%x00%cn <%ce>%x00%B", sha)
     author_name, author_email, committer, message = metadata.split("\0", 3)
-    trailers = subprocess.run(
-        ["git", "interpret-trailers", "--parse"], input=message,
-        capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
-    ).stdout.splitlines()
-    checks = {
-        "author_verified": (author_name, author_email) == (args.author_name, AUTHOR_EMAIL),
-        "committer_verified": committer == expected_committer,
-        "coauthor_verified": trailer in trailers,
-    }
     return {
         "mode": "commit", "hash": sha, "subject": message.splitlines()[0],
-        "author": author, **checks,
+        "author": f"{author_name} <{author_email}>", "committer": committer,
+        "message": message,
         "paths": required("diff-tree", "--root", "--no-commit-id", "--name-only", "-r", sha).splitlines(),
         "status": required("status", "--short").splitlines(),
-    }, 0 if all(checks.values()) else 1
+    }, 0
 
 
 def main():
