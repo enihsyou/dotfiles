@@ -51,10 +51,21 @@ def commit(args):
         raise RuntimeError("Configure a nonempty, single-line Git user name and email locally")
     trailer = f"Co-Authored-By: {name} <{email}>"
     author = f"{args.author_name} <{AUTHOR_EMAIL}>"
-    command = [
-        "commit", f"--author={author}", "--no-gpg-sign",
-        f"--trailer={trailer}", "-m", args.message,
-    ]
+    command = ["commit"]
+    if args.amend:
+        command = ["-c", "trailer.ifExists=addIfDifferent", "-c",
+                   "trailer.co-authored-by.ifExists=addIfDifferent", *command]
+    command += [f"--author={author}", "--no-gpg-sign"]
+    if args.amend:
+        command.append("--amend")
+        if args.message is None:
+            command.append("--no-edit")
+        else:
+            trailers = required("show", "-s", "--format=%(trailers:unfold)", "HEAD")
+            command.extend(f"--trailer={item}" for item in trailers.splitlines())
+    if args.message is not None:
+        command.extend(["-m", args.message])
+    command.append(f"--trailer={trailer}")
     if args.dry_run:
         result = git(*command, "--dry-run")
         if result.returncode not in (0, 1):
@@ -88,10 +99,13 @@ def main():
     identity = parser.add_mutually_exclusive_group(required=True)
     identity.add_argument("--author-name")
     identity.add_argument("--root-rollout", help="Root Codex rollout JSONL path")
-    parser.add_argument("--message", required=True)
+    parser.add_argument("--message")
+    parser.add_argument("--amend", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    if not args.message.strip():
+    if args.message is None and not args.amend:
+        parser.error("--message is required unless --amend is used")
+    if args.message is not None and not args.message.strip():
         parser.error("message must be nonempty")
     try:
         if args.root_rollout:
