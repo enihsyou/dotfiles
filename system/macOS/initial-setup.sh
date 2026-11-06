@@ -37,3 +37,8 @@ if ! [ -f ~/.vim_runtime/vimrcs/basic.vim ]; then
     git clone --depth=1 https://github.com/amix/vimrc.git ~/.vim_runtime
     sh ~/.vim_runtime/install_awesome_vimrc.sh
 fi
+
+# Deploy aria2 when its certificate and private key are available.
+if [ -f "$HOME/.local/share/aria2/aria2.crt.pem" ] && [ -f "$HOME/.local/share/aria2/aria2.key.pem" ]; then
+    python3 "$DOTFILES/system/macOS/install-aria2-service.py"
+fi
