@@ -20,6 +20,10 @@ export HOMEBREW_NO_BOTTLE_SOURCE_FALLBACK=1
 #export HOMEBREW_BOTTLE_DOMAIN="https://mirrors.tuna.tsinghua.edu.cn/${BREW_TYPE}-bottles/bottles"
 #unset BREW_TYPE
 
+# 2026-11-06 临时先开启
+export HOMEBREW_API_DOMAIN="https://mirrors.cernet.edu.cn/homebrew-bottles/api"
+export HOMEBREW_BOTTLE_DOMAIN="https://mirrors.cernet.edu.cn/homebrew-bottles"
+
 # set temp folder into ram disk
 if [[ -e /Volumes/RAM ]]; then
     mkdir -p /Volumes/RAM/Cache

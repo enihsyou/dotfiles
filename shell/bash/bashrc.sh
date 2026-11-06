@@ -121,3 +121,5 @@ fi
 export DOTFILES="$HOME/.dotfiles"
 
 [ ! -f "$HOME/.x-cmd.root/X" ] || . "$HOME/.x-cmd.root/X" # boot up x-cmd.
+
+export PATH="$HOME/.local/bin:$PATH"

@@ -31,6 +31,11 @@ export ZSH_DISABLE_COMPFIX="true"
 ###########################################################
 # Pre configuration
 
+# Keep zsh's prompt width calculation compatible with UTF-8 terminals.
+if [[ -z $LC_ALL && ${LC_CTYPE:-${LANG:-C}} == (C|POSIX) ]]; then
+	export LC_CTYPE=zh_CN.UTF-8
+fi
+
 # Path shortcut to this dotfiles path is $DOTFILES
 export DOTFILES=$HOME/.dotfiles
 
