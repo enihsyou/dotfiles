@@ -1,5 +1,6 @@
-# NOTE: 这个文件是给 Windows Powershell 5.1 用的，PowerShell 7+ 不需要这个
+﻿# NOTE: 这个文件是给 Windows Powershell 5.1 用的，PowerShell 7+ 不需要这个
 # 只包含 PowerShell 7+ 中在 Windows PowerShell 5.1 中的配置，所以没什么注释
+# 需要以 UTF-8 with BOM 格式保存，否则 PowerShell 5.1 无法正确加载这个文件
 # filepath: $([Environment]::GetFolderPath('MyDocuments'))\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
 
 Set-PSReadLineOption -EditMode Emacs
@@ -12,8 +13,8 @@ Set-PSReadLineKeyHandler -Chord Ctrl+v -Function Paste
 Set-PSReadLineKeyHandler -Chord Ctrl+LeftArrow -Function BackwardWord
 Set-PSReadLineKeyHandler -Chord Ctrl+RightArrow -Function ForwardWord
 
-# 环境变量来自 AutoDarkMode 应用的自定义脚本
-if ($env:AUTODARKMODE -eq 'light') {
+# 环境变量由交互式 PowerShell 7 配置同步
+if ($env:AppUseLightTheme -eq '1') {
     Set-PSReadLineOption -Colors @{
         ContinuationPrompt = "#0000FF"
         Default            = "#383A42"
@@ -31,10 +32,11 @@ $env:DOTFILES = "$env:USERPROFILE\.dotfiles"
 $env:HF_ENDPOINT = "https://hf-mirror.com"
 $env:PAGER = 'less.exe'
 
-# oh-my-posh init pwsh --config "$HOME/.config/oh-my-posh/enihsyou.omp.toml" | Invoke-Expression
-$env:POSH_THEME = "$HOME\.config\oh-my-posh\enihsyou.omp.toml"
-. $env:DOTFILES\shell\pwsh\PSHelper_OhMyPosh.ps1
+# disabled for speed
+# $env:OMP_CACHE_DIR = $env:TEMP
+# oh-my-posh init pwsh --config "$HOME\.config\oh-my-posh\enihsyou.omp.toml" | Invoke-Expression
 
-if (Test-Path "$HOME\.x-cmd.root\local\data\pwsh\_index.ps1") {
-    . "$HOME\.x-cmd.root\local\data\pwsh\_index.ps1"
-}; # boot up x-cmd.
+# disabled due to its heavy loading time
+# if (Test-Path "$HOME\.x-cmd.root\local\data\pwsh\_index.ps1") {
+#     . "$HOME\.x-cmd.root\local\data\pwsh\_index.ps1"
+# }; # boot up x-cmd.

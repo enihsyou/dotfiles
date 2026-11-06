@@ -5,7 +5,7 @@
     link:
       create: true # create parent directories if they don't exist
       relink: true # remove existing symlink before creating new one
-      # force: true # uncomment when needed
+      force: true # uncomment when needed
     copy:
       create: true # create parent directories if they don't exist
       backup: true # backup existing files before overwriting
@@ -17,10 +17,12 @@
 
 - link:
     ~/.bashrc: shell/bash/bashrc-msys2.sh
+    ~/.profile: shell/bash/profile-msys2.sh
 
     ~/.bunfig.toml: language/bun/bunfig-windows.toml
     ~/AppData/Roaming/go/env: language/go/windows.env
     ~/AppData/Roaming/uv/uv.toml: language/uv/uv-windows.toml
+    ~/AppData/Local/pnpm/config/config.yaml: language/pnpm/config-windows.yaml
     ~/AppData/Roaming/pip/pip.ini: language/pip/pip-windows.ini
     ~/AppData/Roaming/NuGet/nuget.config: language/nuget/nuget-windows.config
 
@@ -30,21 +32,36 @@
     ~/.gitignore: cli-app/git/gitignore.ini
     ~/.gitconfig-delta: cli-app/git/gitconfig-delta.ini
     ~/.gitconfig-platform: cli-app/git/gitconfig-windows.ini
-    ~/AppData/Roaming/bat/config: cli-app/bat/config-dark.cfg
+    ~/.vimrc: cli-app/vim/windows.vimrc
+    ~/AppData/Roaming/bat/config: cli-app/bat/config.cfg
+    ~/AppData/Roaming/yazi/config: cli-app/yazi
+    ~/AppData/Roaming/skillshare/skills/.metadata.json: cli-app/skillshare/skills/metadata.json
     ~/.config/oh-my-posh/enihsyou.omp.toml: cli-app/oh-my-posh/enihsyou.omp.toml
     ~/.config/fastfetch/config.jsonc: cli-app/fastfetch/config.jsonc
+    ~/.codex/agents: cli-app/codex/agents
+    ~/.codex/hooks: cli-app/codex/hooks
+    ~/.codex/rules: cli-app/codex/rules
+    ~/.codex/AGENTS.md: cli-app/codex/AGENTS.md
+    ~/.claude/agents: cli-app/claudecode/agents
+    ~/.claude/CLAUDE.md: cli-app/codex/AGENTS.md
 
     ~/AppData/Roaming/AutoDarkMode/scripts.yaml: gui-app/AutoDarkMode/scripts.yaml
 
-- copy:
-    ~/.gitconfig-local: cli-app/git/gitconfig-local.example.ini
-    # 如果以符号链接引用，文件会被 npm 指令修改
-    ~/.npmrc: language/npm/npmrc-windows.ini
+    ~/.wslconfig: system/WSL2/.wslconfig
+
+    ~/.agents/skills/ai-commit: skills/ai-commit
+    ~/.agents/skills/ai-push: skills/ai-push
+    ~/.agents/skills/colleague-enihsyou: skills/colleague-enihsyou
 
 # shell on Windows is Command Prompt (cmd), command is executed with subprocess.call(shell=True)
 # thus, command string must stay within the same line, I recommend use ">" for
 # no-indentation command, and use no indicators for command with indentation.
 - shell:
+  - description: Link file with copy
+    # 如果 .npmrc 以符号链接引用，文件会被 npm 指令修改
+    command: >
+      if not exist "%USERPROFILE%\.gitconfig-local" copy "cli-app\git\gitconfig-local.example.ini" "%USERPROFILE%\.gitconfig-local" &
+      if not exist "%USERPROFILE%\.npmrc"           copy "language\npm\npmrc-windows.ini" "%USERPROFILE%\.npmrc"
   - description: Run the initial setup script for Windows
     # powershell is Windows PowerShell 5.x, not pwsh for initinalization reasons
     command: powershell -ExecutionPolicy Bypass -File system/Windows/initial-setup.ps1
