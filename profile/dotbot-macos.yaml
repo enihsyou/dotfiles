@@ -22,7 +22,7 @@
     ~/.gitignore: cli-app/git/gitignore.ini
     ~/.gitconfig-delta: cli-app/git/gitconfig-delta.ini
     ~/.gitconfig-platform: cli-app/git/gitconfig-posix.ini
-    ~/.config/bat/config: cli-app/bat/config-dark.cfg
+    ~/.config/bat/config: cli-app/bat/config.cfg
 
 - shell:
   - description: Run the initial setup script for macOS
