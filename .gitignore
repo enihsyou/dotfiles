@@ -4,7 +4,6 @@
 .vscode/
 
 # aria2 certs
-cli-app/aria2/aria2.crt-chain.pem
 cli-app/aria2/aria2.crt.pem
 cli-app/aria2/aria2.key.pem
 cli-app/aria2/aria2.pfx
@@ -14,4 +13,15 @@ cli-app/aria2/aria2.session
 # symlinks
 gui-app/kitty/venv
 gui-app/kitty/macos-launch-services-cmdline
-cli-app/bat/config
+
+# private network
+system/router/RT-AX86U/dnsmasq.d/*.list
+system/router/RT-AX86U/dnsmasq.d/host.conf
+
+# systemd runtime
+system/WSL2/systemd/**/*.wants/
+# programmatically generated service files
+system/WSL2/systemd/user/clawdbot-gateway.service
+
+# https://github.com/orange-the-weak/codex-auto-model-router
+cli-app/codex/agents/codex-auto-model-*.toml

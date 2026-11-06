@@ -1,0 +1,152 @@
+# shim_exec.exe 的安装路径
+shim_generator_path = "~/.local/bin/shim_exec.exe"
+# shim_exec.exe 的 GitHub 仓库
+shim_repository = "enihsyou/shim_exectuable"
+
+# 前有 cmd 不支持 shell hook，只认系统环境变量
+# 后有 vscode 不加载 pwsh PROFILE，不能在运行时修改 PATH
+# 所以需要提前为开发工具设置一个默认版本，SDK 目录由 ~/.vfox/sdks 提供
+# 这里列出的是其他想要添加到 PATH 的工具
+
+# ==============================================================================
+# Shim Groups
+# ==============================================================================
+
+[[shim_groups]]
+target_folder = "~/.local/bin/"
+sources = [
+    # jq from winget
+    # since jq is installed as a portable binary, winget will add its installation folder to PATH,
+    # which bloats the PATH once more, so we shim it, and another entry from PATH is removed.
+    "~/AppData/Local/Microsoft/WinGet/Packages/jqlang.jq_Microsoft.Winget.Source_8wekyb3d8bbwe/jq.exe",
+    # iperf3 from winget
+    "~/AppData/Local/Microsoft/WinGet/Packages/ar51an.iPerf3_Microsoft.Winget.Source_8wekyb3d8bbwe/iperf3.exe",
+    # WinGet 解压安装包的命令集中到这里，移除各自的 PATH 项
+    "~/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-7.1-full_build/bin/ffmpeg.exe",
+    "~/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-7.1-full_build/bin/ffplay.exe",
+    "~/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-7.1-full_build/bin/ffprobe.exe",
+    "~/AppData/Local/Microsoft/WinGet/Packages/orf.gping_Microsoft.Winget.Source_8wekyb3d8bbwe/gping.exe",
+    "~/AppData/Local/Microsoft/WinGet/Packages/pnpm.pnpm_Microsoft.Winget.Source_8wekyb3d8bbwe/pnpm.exe",
+    "~/AppData/Local/Microsoft/WinGet/Packages/lycheeverse.lychee_Microsoft.Winget.Source_8wekyb3d8bbwe/lychee-x86_64-pc-windows-msvc/lychee.exe",
+    "~/AppData/Local/Microsoft/WinGet/Packages/InfluxData.InfluxDB.Core_Microsoft.Winget.Source_8wekyb3d8bbwe/influxdb3.exe",
+    # SourceGit 依赖同目录 DLL，使用启动原程序的 shim，不能只链接 exe
+    "~/AppData/Local/Microsoft/WinGet/Packages/sourcegit-scm.SourceGit_Microsoft.Winget.Source_8wekyb3d8bbwe/SourceGit/SourceGit.exe",
+    # Ventoy 的程序要求提权，保留其原始 PATH 目录
+    # oh-my-posh 只有一个可执行文件，也无需单独占用 PATH
+    "~/AppData/Local/Programs/oh-my-posh/bin/oh-my-posh.exe",
+    "~/AppData/Local/Programs/Niubash/niu.exe",
+    "~/AppData/Local/Programs/HatchZip/hatchzip.exe",
+    "~/AppData/Local/Programs/HatchZip/hz.exe",
+    "~/AppData/Local/Programs/HatchZip/hatchzip-gui.exe",
+    "C:/Program Files/CMake/bin/cmake-gui.exe",
+    "C:/Program Files/CMake/bin/cmake.exe",
+    "C:/Program Files/CMake/bin/cmcldeps.exe",
+    "C:/Program Files/CMake/bin/cpack.exe",
+    "C:/Program Files/CMake/bin/ctest.exe",
+    "~/AppData/Local/PowerToys/bin/PowerToys.AdvancedPaste.CLI.exe",
+    "~/AppData/Local/PowerToys/bin/PowerToys.FancyZones.CLI.exe",
+    "~/AppData/Local/PowerToys/bin/PowerToys.FileLocksmith.CLI.exe",
+    "~/AppData/Local/PowerToys/bin/PowerToys.ImageResizer.CLI.exe",
+    "~/AppData/Local/PowerToys/bin/PowerToys.LightSwitch.CLI.exe",
+    "~/AppData/Local/PowerToys/bin/PowerToys.PowerDisplay.CLI.exe",
+    "~/AppData/Local/PowerToys/bin/PowerToys.Settings.CLI.exe",
+    "~/AppData/Local/Programs/Zed/bin/zed.exe",
+    # hurl from winget - 从系统级别的环境变量降级到这里
+    "~/AppData/Local/Programs/hurl/hurl.exe",
+    # PostgreSQL client
+    "~/AppData/Local/Programs/pgsql/bin/psql.exe",
+    "~/AppData/Local/Programs/pgsql/bin/pg_dump.exe",
+    "~/AppData/Local/Programs/pgsql/bin/pg_restore.exe",
+    "~/AppData/Local/Programs/pgsql/bin/pg_ctl.exe",
+    "~/AppData/Local/Programs/pgsql/bin/pg_config.exe",
+    # msys2 的 make 编译时启用了 --enable-nls，相比 ezwinports.make 额外支持本地化, 但同时也会将默认 shell 从 cmd 改为 sh
+    "C:/msys64/usr/bin/make.exe",
+    # msys2 packages
+    "C:/msys64/usr/bin/cygpath.exe",
+    "C:/msys64/usr/bin/rsync.exe",
+    "C:/msys64/usr/bin/socat.exe",
+    "C:/msys64/usr/bin/telnet.exe",
+    "C:/msys64/ucrt64/bin/virsh.exe",
+    # vfox from winget - 从系统级别的环境变量降级到这里
+    "C:/Program Files/vfox/vfox.exe",
+    # GitHub CLI from winget - 从系统级别的环境变量降级到这里
+    "C:/Program Files/GitHub CLI/gh.exe",
+    # openssl from Git for Windows
+    "C:/Program Files/Git/ucrt64/bin/openssl.exe",
+    "C:/Program Files/Vim/vim.exe",
+    "C:/Program Files/Vim/gvim.exe",
+    "D:/Program Files/imhex/imhex-gui.exe",
+    "C:/Program Files/Graphviz/bin/dot.exe",
+    # YubiKey Manager CLI - 省去在 PATH 中添加目录
+    "C:/Program Files/Yubico/YubiKey Manager CLI/ykman.exe",
+    # qemu
+    "C:/Program Files/qemu/qemu-system-x86_64.exe",
+    "C:/Program Files/qemu/qemu-img.exe",
+    "C:/Program Files/qemu/qemu-ga.exe",
+    "D:/Program Files/IDA Professional 9.4/ida.exe",
+]
+
+# ==============================================================================
+# Individual Shims (with unique targets or properties)
+# ==============================================================================
+
+[[shims]]
+source = "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
+target = "~/.local/bin/mole.exe"
+args = ['-ExecutionPolicy Bypass -NoLogo -NoProfile -File "C:/Users/enihsyou/AppData/Local/Programs/mole-cli/mole.ps1"']
+
+[[shims]]
+# 直接在命令行启动 git-bash
+source = "C:/Program Files/Git/bin/sh.exe"
+target = "~/.local/bin/git-sh.exe"
+
+[[shims]]
+# 在新窗口打开 git-bash
+source = "C:/Program Files/Git/git-bash.exe"
+target = "~/.local/bin/git-bash.exe"
+
+[[shims]]
+# jadx-gui from winget
+source = "~/AppData/Local/Microsoft/WinGet/Packages/Skylot.jadx_Microsoft.Winget.Source_8wekyb3d8bbwe/jadx-gui-1.5.6.exe"
+target = "~/.local/bin/jadx-gui.exe"
+
+# ==============================================================================
+# Symbolic Link Groups
+# ==============================================================================
+
+[[symbolic_link_groups]]
+target_folder = "~/.local/bin/"
+sources = [
+    # Helper to locate Visual Studio installations
+    # Some Makefile (like gnu make.git) depends on this to locate the compiler
+    # can't be shimmed, since shim created by my shim_exec requires admin permission to run
+    "C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe",
+    "C:/Program Files/7-Zip/7z.exe",
+]
+
+# ==============================================================================
+# Individual Symbolic Links
+# ==============================================================================
+
+# ==============================================================================
+# Hard Link Groups
+# ==============================================================================
+
+[[hard_link_groups]]
+target_folder = "~/.local/bin/"
+sources       = []
+
+[[shims]]
+source = "C:/Windows/System32/cmd.exe"
+target = "~/.local/bin/t3.exe"
+args = ['/d /c ""C:/Users/enihsyou/.t3/bin/t3.cmd""']
+
+[[shims]]
+source = "C:/Windows/System32/cmd.exe"
+target = "~/.local/bin/code.exe"
+args = ['/d /c ""C:/Users/enihsyou/AppData/Local/Programs/Microsoft VS Code/bin/code.cmd""']
+
+[[shims]]
+source = "C:/Windows/System32/cmd.exe"
+target = "~/.local/bin/idea.exe"
+args = ['/d /c ""C:/Users/enihsyou/AppData/Local/JetBrains/Toolbox/scripts/idea.cmd""']

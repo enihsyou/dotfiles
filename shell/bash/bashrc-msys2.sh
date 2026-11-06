@@ -47,4 +47,16 @@ fi
 # shortcut to this dotfiles path is $DOTFILES
 export DOTFILES="$HOME/.dotfiles"
 
-[ ! -f "$HOME/.x-cmd.root/X" ] || . "$HOME/.x-cmd.root/X" # boot up x-cmd.
+function x() {
+  echo "🚨 x not loaded! Loading now..." >&2
+  unset -f x
+  [ ! -f "$HOME/.x-cmd.root/X" ] || . "$HOME/.x-cmd.root/X" # boot up x-cmd.
+  x "$@" # invoke the real function now
+}
+
+##
+## PATH related settings had moved to profile-msys2.sh
+##
+
+# hide kernel processes from `ps` and `top` to make it easier to find user processes.
+export LIBPROC_HIDE_KERNEL=1

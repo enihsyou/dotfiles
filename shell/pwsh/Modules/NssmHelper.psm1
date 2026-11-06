@@ -1,5 +1,7 @@
-﻿# PowerShell 模块：NssmHelper.psm1
+# PowerShell 模块：NssmHelper.psm1
 # 这个模块用于在其他脚本中操作 NSSM (Non-Sucking Service Manager) 服务。
+[System.Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseApprovedVerbs', '')]
+param ()
 
 # 函数：检查命令是否可用
 function Test-CommandAvailable {
@@ -136,3 +138,11 @@ function Remove-ExistingService {
         exit 1
     }
 }
+
+Export-ModuleMember -Function @(
+    'Assert-CommandExists'
+    'Assert-FileExists'
+    'Get-CommandPath'
+    'Remove-ExistingService'
+    'Require-Sudo'
+)
