@@ -11,7 +11,7 @@ if ! declare -f is_system_appearance_dark > /dev/null; then
 elif ! is_system_appearance_dark; then
 	alias eza='EXA_COLORS="sn=34:sb=1;32" eza'
 fi
-alias ls="eza --classify --time-style=iso --colour-scale"
+alias ls="eza --classify --time-style=iso"
 alias ll="ls --long --header"
 alias lt="ls --tree"
 alias la="ll --all --group"

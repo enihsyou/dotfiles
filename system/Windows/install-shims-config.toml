@@ -34,7 +34,6 @@ sources = [
     # Ventoy 的程序要求提权，保留其原始 PATH 目录
     # oh-my-posh 只有一个可执行文件，也无需单独占用 PATH
     "~/AppData/Local/Programs/oh-my-posh/bin/oh-my-posh.exe",
-    "~/AppData/Roaming/Kero/bin/kero.exe",
     "~/AppData/Local/Programs/Niubash/niu.exe",
     "~/AppData/Local/Programs/HatchZip/hatchzip.exe",
     "~/AppData/Local/Programs/HatchZip/hz.exe",
@@ -73,7 +72,7 @@ sources = [
     # GitHub CLI from winget - 从系统级别的环境变量降级到这里
     "C:/Program Files/GitHub CLI/gh.exe",
     # openssl from Git for Windows
-    "C:/Program Files/Git/mingw64/bin/openssl.exe",
+    "C:/Program Files/Git/ucrt64/bin/openssl.exe",
     "C:/Program Files/Vim/vim.exe",
     "C:/Program Files/Vim/gvim.exe",
     "D:/Program Files/imhex/imhex-gui.exe",

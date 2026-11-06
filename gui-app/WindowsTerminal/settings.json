@@ -296,15 +296,7 @@
                 "pathTranslationStyle": "msys2",
                 "startingDirectory": "%USERPROFILE%"
             },
-            {
-                "commandline": "C:/msys64/msys2_shell.cmd -defterm -here -no-start -mingw64",
-                "guid": "{aef16ae0-7dd1-4ac7-abd8-60a646abb9ca}",
-                "hidden": true,
-                "icon": "C:/msys64/mingw64.ico",
-                "name": "MSYS2: mingw64",
-                "pathTranslationStyle": "msys2",
-                "startingDirectory": "%USERPROFILE%"
-            },
+
             {
                 "guid": "{868f9309-da49-5a1a-bd96-f16fd72d3e4f}",
                 "hidden": false,
