@@ -81,17 +81,28 @@ function docker-pull-mirror {
 
     if ($mirrors.Count -gt 0) {
         foreach ($mirror in $mirrors) {
+            Write-Host "==> Trying mirror: $mirror (press S to skip)"
+            $process = Start-Process docker -ArgumentList @('pull', $mirror) -NoNewWindow -PassThru
+            $skipped = $false
             try {
-                Write-Host "==> Trying mirror: $mirror"
-                & docker pull $mirror
+                while (-not $process.WaitForExit(100)) {
+                    if (-not [Console]::IsInputRedirected -and [Console]::KeyAvailable -and [Console]::ReadKey($true).Key -eq 'S') {
+                        $process.Kill()
+                        $process.WaitForExit()
+                        $skipped = $true
+                        $interrupted = $true
+                        Write-Host '==> Skipped, trying next mirror'
+                        break
+                    }
+                }
+                $exitCode = $process.ExitCode
             }
-            catch [System.Management.Automation.PipelineStoppedException] {
-                # Ctrl+C 中断当前代理的拉取，尝试下一个而不是停下
-                $interrupted = $true
-                Write-Host "==> Interrupted, skipping to next mirror"
-                continue
+            finally {
+                if (-not $process.HasExited) { $process.Kill() }
+                $process.Dispose()
             }
-            if ($LASTEXITCODE -eq 0) {
+            if ($skipped) { continue }
+            if ($exitCode -eq 0) {
                 # 代理拉取成功后，直接给镜像打 tag，建立与源镜像名的联系，
                 # 避免再从源仓库 pull 一次（典型情况：源仓库不可达）。
                 Write-Host "==> Tagging $mirror as $Image"
