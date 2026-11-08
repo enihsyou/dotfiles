@@ -61,7 +61,7 @@ function ConvertTo-DockerMirrorImage {
                 $imagePath = $imagePath.Substring('library/'.Length)
             }
             # https://status.anye.xyz/
-            @('hub.rat.dev', 'docker.sparkcr.cn', 'wget.la', 'gh-proxy.com')
+            @('docker.sparkcr.cn', 'wget.la', 'gh-proxy.com', 'hub.rat.dev')
             break
         }
         default {

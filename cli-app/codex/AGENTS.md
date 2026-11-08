@@ -6,6 +6,7 @@
 - 依赖与包管理统一使用 `uv` 和 `pnpm`，不要使用 `npm` 和 `pip`
 - 查询 GitHub 优先用 `gh` 工具
 - 下载 GitHub Release 或 Raw 文件时，在原始完整 URL 前加 `https://gh-proxy.org/` 使用代理
+- 拉取 Docker 镜像时使用用户 ~/.dotfiles/pwsh 中的 docker-pull-mirror 函数
 - 能确定版本号时优先从源码而不是逆向分析，shallow clone 到临时路径
 
 ## 代码编写
@@ -33,5 +34,5 @@
 ## 给 Claude Code 看
 
 - 使用 MCP 提供的搜索工具，不使用自带的 `WebSearch`
-- 搜索用多个引擎交叉验证
-- 引擎无法使用就换一个，并告知用户原因
+- 用多个搜索引擎交叉验证
+- 引擎无法使用就换一个，并告知用户
