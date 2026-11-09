@@ -5,13 +5,21 @@
 # This script need npiperelay.exe compiled with MSYS2 go runtime in order to
 # make cygwin unix domain socket works. And it only compatible with OpenSSH
 # client installed INSIDE MSYS2 (not to be confused with Win32-OpenSSH).
-# - nieperelay    https://github.com/jstarks/npiperelayWindows
+# - nieperelay    https://github.com/jstarks/npiperelay
+
+# Git Bash also sets MSYSTEM; MSYS2 identifies itself in os-release.
+if ! grep -qx 'ID=msys2' /etc/os-release 2>/dev/null; then
+  return
+fi
 
 export SSH_AUTH_SOCK="/tmp/run/ssh-agent.sock"
 
-# Exit if socket already exists
+# Probe the listener so a stale socket does not prevent recovery.
 if [ -S "$SSH_AUTH_SOCK" ]; then
-  return
+  if socat -u OPEN:/dev/null UNIX-CONNECT:"$SSH_AUTH_SOCK" >/dev/null 2>&1; then
+    return
+  fi
+  rm -f "$SSH_AUTH_SOCK"
 fi
 
 mkdir -p /tmp/run
