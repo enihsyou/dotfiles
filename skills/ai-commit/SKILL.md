@@ -10,16 +10,19 @@ verification. Return the result to the main agent; do not delegate again.
 
 ## Author
 
-Use the supplied root author name: `<Root Model Name> - <Root Harness Name>`.
-For example, a `gpt-6.1-sol` Codex root uses `GPT-6.1 Sol - Codex`, including
-when the executor is Claude Code + MiniMax. If constructing the name from root
-fields, use the model's display name and remove `[1m]` / `(latest)` suffixes.
-For a Codex root, pass `--root-rollout <path>` instead of `--author-name` to
-read the model from the root rollout's final `turn_context.payload.model`.
-The script formats it as `<Model Display Name> - Codex`. Use `Root/current
-rollout` in the main agent or the supplied `Root rollout` in a child; never
-pass the child's `Current rollout`. Obtain missing root identity fields before
-committing; do not use the executor's identity as a substitute.
+Use the supplied root model name to construct
+`<Root Model Name> - <Root Harness Name>` and pass it with `--author-name`.
+Use the model's display name and remove `[1m]` / `(latest)` suffixes.
+For example, a `gpt-6.1-terra` Codex root uses `GPT-6.1 Terra - Codex`,
+including when the executor is Claude Code + MiniMax. The supplied model name
+is sufficient; do not look for a rollout to verify it.
+
+When only a Codex root rollout path is available, pass `--root-rollout <path>`
+instead. The script reads the final `turn_context.payload.model` and formats
+`<Model Display Name> - Codex`. Use `Root/current rollout` in the main agent
+or the supplied `Root rollout` in a child; never pass the child's `Current
+rollout`. If neither source is available, report the missing root identity;
+do not search session directories or substitute the executor's identity.
 
 The script supplies the Arapacati email
 `292837902+arapacati[bot]@users.noreply.github.com`, `--no-gpg-sign`, and the

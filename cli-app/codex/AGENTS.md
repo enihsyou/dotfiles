@@ -29,7 +29,7 @@
 - 根代理直接委派 Git 提交和推送；子代理自己完成任务，不再委派。
 - 状态检查、`git diff`、差异分析、提交信息生成和结果核对均由执行代理独立完成；主代理不预先执行或重复这些操作。
 - T3 Code 中，先用 `orchestrator_capabilities` 查找 Claude Code provider 的 MiniMax 系列模型，再通过 `delegate_task` 委派；其他环境使用原生 `git-commit` Agent。指定 provider/model 不可用时报告受阻，不自行替换。
-- 委派任务一次给齐仓库绝对路径、提交范围、主 Agent 的模型与 Harness、完整 AI 作者名（Codex 也可传根 rollout 路径）、用户提供的提交信息（未提供则由执行代理生成）及是否允许推送。执行代理读取 `ai-commit` / `ai-push` 并负责完整流程。
+- 委派任务一次给齐仓库绝对路径、提交范围、根代理自己的模型名称、用户提供的提交信息及是否允许推送。执行代理读取 `ai-commit` / `ai-push` 并负责完整流程。
 
 ## 给 Claude Code 看
 
