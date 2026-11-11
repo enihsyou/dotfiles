@@ -1,12 +1,12 @@
 ---
 name: colleague-enihsyou
-description: enihsyou, Colleague, MBTI INTJ
+description: enihsyou / 九条涼果的个人信息和写作习惯，在以用户身份写作时参考
 user-invocable: true
 ---
 
 # enihsyou
 
-Colleague, MBTI INTJ
+这是用户的信息摘要，MBTI INTJ
 
 ---
 
