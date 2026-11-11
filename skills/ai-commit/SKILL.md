@@ -49,6 +49,8 @@ uv run --no-project <skill-dir>/scripts/git-commit.py --author-name "GPT-6.1 Sol
 
 Replace `<skill-dir>` with this skill's absolute directory. Append `--dry-run`
 to run without creating a commit or changing the index.
+Use `-m` or `--message` repeatedly for multiple paragraphs, like
+`-m "Commit subject" -m "Commit body"`; paragraphs are joined with a blank line.
 
 For an authorized amendment, inspect the previous commit as well as the index:
 the resulting commit contains the previous commit's changes plus the staged
