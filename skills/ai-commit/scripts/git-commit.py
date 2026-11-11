@@ -99,12 +99,14 @@ def main():
     identity = parser.add_mutually_exclusive_group(required=True)
     identity.add_argument("--author-name")
     identity.add_argument("--root-rollout", help="Root Codex rollout JSONL path")
-    parser.add_argument("--message")
+    parser.add_argument("-m", "--message", action="append", help="Commit message paragraph; repeat for multiple paragraphs")
     parser.add_argument("--amend", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     if args.message is None and not args.amend:
         parser.error("--message is required unless --amend is used")
+    if args.message is not None:
+        args.message = "\n\n".join(args.message)
     if args.message is not None and not args.message.strip():
         parser.error("message must be nonempty")
     try:
