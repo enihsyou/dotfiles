@@ -84,6 +84,8 @@ sources = [
     "C:/Program Files/qemu/qemu-img.exe",
     "C:/Program Files/qemu/qemu-ga.exe",
     "D:/Program Files/IDA Professional 9.4/ida.exe",
+    # ego lite - 版本目录随应用升级变动，active_version_dir 联接会同步重定向
+    "~/.local/share/ego/active_version_dir/ego-browser.exe",
 ]
 
 # ==============================================================================
@@ -122,6 +124,9 @@ sources = [
     # can't be shimmed, since shim created by my shim_exec requires admin permission to run
     "C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe",
     "C:/Program Files/7-Zip/7z.exe",
+    "~/.codex/packages/app-server-daemon/current/bin/codex.exe",
+    "~/.codex/packages/app-server-daemon/current/bin/codex-code-mode-host.exe",
+    "~/.codex/packages/app-server-daemon/current/codex-resources/codex-command-runner.exe",
 ]
 
 # ==============================================================================
