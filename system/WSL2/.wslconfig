@@ -5,8 +5,13 @@ guiApplications=false
 dnsTunneling=false
 autoProxy=false
 dnsProxy=false
-networkingMode=Mirrored
+networkingMode=Consomme
 firewall=false
+vmIdleTimeout=600000
+
 [experimental]
 
-autoMemoryReclaim=Gradual
+autoMemoryReclaim=Disabled
+
+[general]
+instanceIdleTimeout=150000
