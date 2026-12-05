@@ -19,7 +19,7 @@ error_symbol = "[➜](bold red)"
 [cmd_duration]
 min_time = 100
 show_milliseconds = true
-show_notifications = true
+show_notifications = false
 min_time_to_notify = 15_000
 
 [fill]
