@@ -66,7 +66,7 @@ PowerShell 优先使用 `login: false`，需要 profile 时再加载。
 
 状态检查、`git diff`、差异分析、提交信息生成和结果核对均由执行代理独立完成；主代理不预先执行或重复这些操作。
 
-T3 Code 中，先用 `orchestrator_capabilities` 查找 Claude Code provider 的 MiniMax 系列模型，再通过 `delegate_task` 委派；其他环境使用原生 `git-commit` Agent。指定 provider/model 不可用时报告受阻，不自行替换。
+T3 Code 中，先用 `orchestrator_capabilities` 查找 Claude Code provider 的最新 MiniMax Flash 系列模型，再通过 `delegate_task` 委派；其他环境使用原生 `git-commit` Agent。指定 provider/model 不可用时报告受阻，不自行替换。
 
 委派任务一次给齐仓库绝对路径、提交范围、根代理自己的模型名称、用户提供的提交信息、当前会话总结及是否允许推送。执行代理负责完整流程。
 
