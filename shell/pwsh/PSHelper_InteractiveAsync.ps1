@@ -1,6 +1,5 @@
 . $env:DOTFILES\shell\pwsh\PSHelper_Encoding.ps1
 . $env:DOTFILES\shell\pwsh\PSHelper_Function.ps1
-. $env:DOTFILES\shell\pwsh\PSHelper_Helper.ps1
 . $env:DOTFILES\shell\pwsh\PSHelper_Loader.ps1
 . $env:DOTFILES\shell\pwsh\PSHelper_Enhancement.ps1
 . $env:DOTFILES\shell\pwsh\PSHelper_Alias.ps1
