@@ -2,6 +2,19 @@
 
 # some linux like alias
 # which 和 touch 在 x-cmd 中有更好的实现，如果 source 了它会覆盖掉这里
+Function which_GetCommand_SourceOnly {
+    # similar to `which` in Linux
+    param([string]$Name)
+    if ($null -eq $Name -or $Name -eq '') {
+        return 'Usage: which <command>'
+    }
+    $command = Get-Command -Name $Name -ErrorAction SilentlyContinue
+    if ($null -ne $command) {
+        return $command.Source.Replace('\', '/')
+    }
+    return ''
+}
+
 Set-Alias -Name which -Value which_GetCommand_SourceOnly
 Set-Alias -Name touch -Value New-Item
 Set-Alias -Name open -Value explorer

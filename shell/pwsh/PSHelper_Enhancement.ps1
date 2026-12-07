@@ -64,6 +64,67 @@ Function nx { & pnpm dlx @args }
 # winget install bun 不会把 bunx.exe 添加到 PATH 中
 Function bunx { bun x @args }
 
+function ConvertTo-DockerMirrorImage {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Image
+    )
+
+    $registry = 'docker.io'
+    $imagePath = $Image
+    if ($Image -match '^(?<firstComponent>[^/]+)/(?<path>.+)$') {
+        $firstComponent = $Matches.firstComponent
+        if ($firstComponent -eq 'localhost' -or $firstComponent.Contains('.') -or $firstComponent.Contains(':')) {
+            $registry = $firstComponent
+            $imagePath = $Matches.path
+        }
+    }
+
+    # 每个镜像仓库提供多个候选代理。前面的优先级更高。
+    $proxyTemplates = switch ($registry.ToLowerInvariant()) {
+        'ghcr.io' {
+            @('ghcr.nju.edu.cn', 'ghcr.1ms.run', 'wget.la/ghcr.io')
+            break
+        }
+        'quay.io' {
+            @('quay.nju.edu.cn', 'wget.la/quay.io')
+            break
+        }
+        'gcr.io' {
+            @('gcr.nju.edu.cn')
+            break
+        }
+        'registry.k8s.io' {
+            @('k8s.nju.edu.cn', 'wget.la/registry.k8s.io')
+            break
+        }
+        'nvcr.io' {
+            @('nvcr.nju.edu.cn', 'ngc.nju.edu.cn')
+            break
+        }
+        'registry.gitlab.com' {
+            @('glcr.nju.edu.cn')
+            break
+        }
+        'docker.io' {
+            if ($imagePath.StartsWith('library/')) {
+                $imagePath = $imagePath.Substring('library/'.Length)
+            }
+            # https://status.anye.xyz/
+            @('docker.sparkcr.cn', 'wget.la', 'gh-proxy.com', 'hub.rat.dev')
+            break
+        }
+        default {
+            @()
+        }
+    }
+
+    $mirrors = foreach ($tpl in $proxyTemplates) { "$tpl/$imagePath" }
+
+    return @($mirrors)
+}
+
 # 从镜像注册表镜像站拉取镜像
 function docker-pull-mirror {
     [CmdletBinding()]
