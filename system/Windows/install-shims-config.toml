@@ -51,6 +51,7 @@ sources = [
     "~/AppData/Local/PowerToys/bin/PowerToys.PowerDisplay.CLI.exe",
     "~/AppData/Local/PowerToys/bin/PowerToys.Settings.CLI.exe",
     "~/AppData/Local/Programs/Zed/bin/zed.exe",
+    "~/AppData/Local/Android/Sdk/platform-tools/adb.exe",
     # hurl from winget - 从系统级别的环境变量降级到这里
     "~/AppData/Local/Programs/hurl/hurl.exe",
     # PostgreSQL client
