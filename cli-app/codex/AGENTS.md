@@ -87,6 +87,8 @@ When building user interfaces, avoid unnecessary secondary labels and descriptio
 
 PowerShell 优先使用 `login: false`，需要 profile 时再加载。
 
+需要操作浏览器时，优先使用 T3 Code 自带的 `preview_*` 工具，其次使用 Ego Browser，禁止采用 Playwright 等其他手段。
+
 独立任务优先委派子代理，主代理同时推进其他不重叠的工作，避免空等、重复工作和修改冲突。根据任务的推理难度、影响范围和风险选择模型：文件定位、代码检索、信息提取和格式调整等简单任务使用 Luna；功能开发、常规 Bug 修复、测试编写和代码审查等普通任务使用 Terra；架构设计、跨模块重构、疑难排查和复杂逻辑推理等复杂任务使用 Sol。子代理的模型等级不得高于主代理，超出时降至主代理同级，用户明确指定的除外。
 
 ## Git 提交与推送

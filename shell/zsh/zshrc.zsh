@@ -36,6 +36,8 @@ if [[ -z $LC_ALL && ${LC_CTYPE:-${LANG:-C}} == (C|POSIX) ]]; then
 	export LC_CTYPE=zh_CN.UTF-8
 fi
 
+export LANG=zh_CN.UTF-8
+
 # Path shortcut to this dotfiles path is $DOTFILES
 export DOTFILES=$HOME/.dotfiles
 
