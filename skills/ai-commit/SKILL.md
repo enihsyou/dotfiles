@@ -10,19 +10,16 @@ verification. Return the result to the main agent; do not delegate again.
 
 ## Author
 
-Use the supplied root model name to construct
-`<Root Model Name> - <Root Harness Name>` and pass it with `--author-name`.
-Use the model's display name and remove `[1m]` / `(latest)` suffixes.
-For example, a `gpt-6.1-terra` Codex root uses `GPT-6.1 Terra - Codex`,
-including when the executor is Claude Code + MiniMax. The supplied model name
-is sufficient; do not look for a rollout to verify it.
+The root agent uses the model and harness from T3 Code's runtime context
+to construct `<Root Model Display Name> - <Root Harness Name>`. Remove
+`[1m]` and `(latest)` suffixes from the model display name. For example,
+a `gpt-6.2-sol` root running under Codex uses `GPT-6.2 Sol - Codex`.
 
-When only a Codex root rollout path is available, pass `--root-rollout <path>`
-instead. The script reads the final `turn_context.payload.model` and formats
-`<Model Display Name> - Codex`. Use `Root/current rollout` in the main agent
-or the supplied `Root rollout` in a child; never pass the child's `Current
-rollout`. If neither source is available, report the missing root identity;
-do not search session directories or substitute the executor's identity.
+When delegating a commit, include the complete author name in the task.
+The executing agent passes that name verbatim with `--author-name`,
+even when it runs under a different model or harness. If the root
+identity is missing, request it from the root agent or user before committing.
+Use the runtime context or the supplied author name as the source of identity.
 
 The script supplies the Arapacati email
 `292837902+arapacati[bot]@users.noreply.github.com`, `--no-gpg-sign`, and the
@@ -44,7 +41,7 @@ Use two Shell invocations for an ordinary commit:
 Commit the current index:
 
 ```text
-uv run --no-project <skill-dir>/scripts/git-commit.py --author-name "GPT-6.1 Sol - Codex" --message "Commit subject"
+uv run --no-project <skill-dir>/scripts/git-commit.py --author-name "GPT-6.2 Sol - Codex" --message "Commit subject"
 ```
 
 Replace `<skill-dir>` with this skill's absolute directory. Append `--dry-run`
