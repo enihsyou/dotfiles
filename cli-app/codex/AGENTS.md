@@ -97,7 +97,7 @@ PowerShell 优先使用 `login: false`，需要 profile 时再加载。
 
 ## Git 推送
 
-用户明确要求推送时，由根代理委派执行代理使用 `ai-push` 技能，并提供仓库绝对路径、目标远程和分支及待推送的提交范围。在 T3 Code 中，先用 `orchestrator_capabilities` 查找 Claude Code provider 的最新 MiniMax Flash 系列模型，再通过 `delegate_task` 委派。其他环境使用原生 `git-commit` Agent。指定的 provider 或模型不可用时，报告具体阻碍。
+用户明确要求推送时，由根代理委派执行代理使用 `ai-push` 技能，并提供仓库绝对路径、目标远程和分支及待推送的提交范围。在 T3 Code 中，先用 `orchestrator_capabilities` 查找 Claude Code provider 的最新 deepseek flash 系列模型，再通过 `delegate_task` 委派。其他环境使用原生 `git-commit` Agent。指定的 provider 或模型不可用时，报告具体阻碍。
 
 ## 网络搜索
 
