@@ -1,6 +1,7 @@
 # filepath: .gitattributes
 *.bat text eol=crlf
 *.reg text eol=crlf
+skills/homelab-dns-flush/scripts/flush-dns.sh text eol=lf
 gui-app/MacType/*.ini text diff=utf16 eol=crlf working-tree-encoding=UTF-16LE-BOM
 # language detection corrections
 # see https://github.com/github-linguist/linguist/blob/main/docs/overrides.md
