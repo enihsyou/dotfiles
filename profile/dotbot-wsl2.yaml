@@ -24,6 +24,16 @@
 
     ~/.config/systemd: system/WSL2/systemd
 
+    ~/.codex/AGENTS.md: cli-app/codex/AGENTS.md
+    ~/.claude/CLAUDE.md: cli-app/codex/AGENTS.md
+    ~/.agents/AGENTS.md: cli-app/codex/AGENTS.md
+
+    ~/.agents/skills:
+      path: skills/*
+      glob: true
+      exclude:
+        - skills/README.md
+
 - shell:
   - description: Link file with copy
     command: |

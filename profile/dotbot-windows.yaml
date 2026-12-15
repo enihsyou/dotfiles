@@ -35,7 +35,6 @@
     ~/.vimrc: cli-app/vim/windows.vimrc
     ~/AppData/Roaming/bat/config: cli-app/bat/config.cfg
     ~/AppData/Roaming/yazi/config: cli-app/yazi
-    ~/AppData/Roaming/skillshare/skills/.metadata.json: cli-app/skillshare/skills/metadata.json
     ~/.config/oh-my-posh/enihsyou.omp.toml: cli-app/oh-my-posh/enihsyou.omp.toml
     ~/.config/fastfetch/config.jsonc: cli-app/fastfetch/config.jsonc
     ~/.codex/agents: cli-app/codex/agents
@@ -44,14 +43,17 @@
     ~/.codex/AGENTS.md: cli-app/codex/AGENTS.md
     ~/.claude/agents: cli-app/claudecode/agents
     ~/.claude/CLAUDE.md: cli-app/codex/AGENTS.md
+    ~/.agents/AGENTS.md: cli-app/codex/AGENTS.md
 
     ~/AppData/Roaming/AutoDarkMode/scripts.yaml: gui-app/AutoDarkMode/scripts.yaml
 
     ~/.wslconfig: system/WSL2/.wslconfig
 
-    ~/.agents/skills/ai-commit: skills/ai-commit
-    ~/.agents/skills/ai-push: skills/ai-push
-    ~/.agents/skills/colleague-enihsyou: skills/colleague-enihsyou
+    ~/.agents/skills:
+      path: skills/*
+      glob: true
+      exclude:
+        - skills/README.md
 
 # shell on Windows is Command Prompt (cmd), command is executed with subprocess.call(shell=True)
 # thus, command string must stay within the same line, I recommend use ">" for
