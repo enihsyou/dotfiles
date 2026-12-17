@@ -35,23 +35,16 @@
     ~/.vimrc: cli-app/vim/windows.vimrc
     ~/AppData/Roaming/bat/config: cli-app/bat/config.cfg
     ~/AppData/Roaming/yazi/config: cli-app/yazi
-    ~/AppData/Roaming/skillshare/skills/.metadata.json: cli-app/skillshare/skills/metadata.json
     ~/.config/oh-my-posh/enihsyou.omp.toml: cli-app/oh-my-posh/enihsyou.omp.toml
     ~/.config/fastfetch/config.jsonc: cli-app/fastfetch/config.jsonc
-    ~/.codex/agents: cli-app/codex/agents
     ~/.codex/hooks: cli-app/codex/hooks
     ~/.codex/rules: cli-app/codex/rules
     ~/.codex/AGENTS.md: cli-app/codex/AGENTS.md
-    ~/.claude/agents: cli-app/claudecode/agents
     ~/.claude/CLAUDE.md: cli-app/codex/AGENTS.md
 
     ~/AppData/Roaming/AutoDarkMode/scripts.yaml: gui-app/AutoDarkMode/scripts.yaml
 
     ~/.wslconfig: system/WSL2/.wslconfig
-
-    ~/.agents/skills/ai-commit: skills/ai-commit
-    ~/.agents/skills/ai-push: skills/ai-push
-    ~/.agents/skills/colleague-enihsyou: skills/colleague-enihsyou
 
 # shell on Windows is Command Prompt (cmd), command is executed with subprocess.call(shell=True)
 # thus, command string must stay within the same line, I recommend use ">" for
@@ -65,3 +58,9 @@
   - description: Run the initial setup script for Windows
     # powershell is Windows PowerShell 5.x, not pwsh for initinalization reasons
     command: powershell -ExecutionPolicy Bypass -File system/Windows/initial-setup.ps1
+  - description: Link personal skills after Skillshare Hub is initialized
+    command: >-
+      if exist "%APPDATA%\skillshare\config.yaml" if not exist "%APPDATA%\skillshare\skills\_dotfiles" skillshare link "%CD%\skills" --name _dotfiles --enable -g
+  - description: Sync personal and vendored skills
+    command: >-
+      if exist "%APPDATA%\skillshare\skills\_dotfiles" skillshare sync -g
