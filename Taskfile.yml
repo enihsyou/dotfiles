@@ -23,3 +23,8 @@ tasks:
     desc: "Generate shims on Windows"
     cmds:
       - python system/Windows/install_shims.py
+
+  install-git-ai-commit:
+    desc: "Install git-ai-commit"
+    cmds:
+      - uv tool install --editable --force cli-app/git/git-ai-commit

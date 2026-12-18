@@ -67,3 +67,5 @@
   - description: Run the initial setup script for Windows
     # powershell is Windows PowerShell 5.x, not pwsh for initinalization reasons
     command: powershell -ExecutionPolicy Bypass -File system/Windows/initial-setup.ps1
+  - description: Install git-ai-commit
+    command: uv tool install --editable --force cli-app/git/git-ai-commit

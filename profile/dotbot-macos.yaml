@@ -37,3 +37,5 @@
 - shell:
   - description: Run the initial setup script for macOS
     command: bash system/macOS/initial-setup.sh
+  - description: Install git-ai-commit
+    command: uv tool install --editable --force cli-app/git/git-ai-commit
