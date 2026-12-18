@@ -31,8 +31,13 @@ def format_model(model):
     words = [word.capitalize() if word.islower() else word for word in words]
     if family:
         words[0] = family
+    if family == "Claude" and len(words) >= 4 and words[2].isdigit() and words[3].isdigit():
+        words[2:4] = [".".join(words[2:4])]
     if family == "GPT" and len(words) > 1:
-        words[:2] = ["GPT-" + words[1]]
+        end = 3 if words[2:3] == ["Codex"] else 2
+        words[:end] = ["-".join(words[:end])]
+    if family == "MiMo":
+        return "-".join(words)
     return " ".join(words)
 
 
