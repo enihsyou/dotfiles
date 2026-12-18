@@ -126,3 +126,5 @@ unset -f __prof_func
 # code at current version, that was fixed), replace '[ checks ] && function'
 # with if statement will resolve this problem and no longer need this hack.
 # echo >/dev/null
+
+export PATH="$HOME/.local/bin:$PATH"
