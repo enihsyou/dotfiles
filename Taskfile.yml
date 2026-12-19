@@ -28,3 +28,8 @@ tasks:
     desc: "Install git-ai-commit"
     cmds:
       - uv tool install --editable --force cli-app/git/git-ai-commit
+
+  check-context:
+    desc: "Verify agent entry points and README language links"
+    cmds:
+      - uv run --no-project .github/check-context.py
