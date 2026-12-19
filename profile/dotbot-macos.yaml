@@ -27,6 +27,9 @@
     ~/.codex/AGENTS.md: cli-app/codex/AGENTS.md
     ~/.claude/CLAUDE.md: cli-app/codex/AGENTS.md
     ~/.agents/AGENTS.md: cli-app/codex/AGENTS.md
+    ~/.config/opencode/AGENTS.md: cli-app/codex/AGENTS.md
+    ~/.minimax/AGENTS.md: cli-app/codex/AGENTS.md
+    ~/.dsh/AGENTS.md: cli-app/codex/AGENTS.md
 
     ~/.agents/skills:
       path: skills/*
