@@ -46,3 +46,7 @@ function vfox {
     Set-Item -Path "Function:vfox" -Value $script:vfoxEnvWrapper
     & $script:vfoxEnvWrapper @args
 }
+
+function ccfleet {
+    python -I "C:\Users\enihsyou\.ccfleet\ccfleet-windows-0.2.2.pyz" @args
+}
