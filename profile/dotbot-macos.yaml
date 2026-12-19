@@ -24,12 +24,13 @@
     ~/.gitconfig-platform: cli-app/git/gitconfig-posix.ini
     ~/.config/bat/config: cli-app/bat/config.cfg
 
-    ~/.codex/AGENTS.md: cli-app/codex/AGENTS.md
-    ~/.claude/CLAUDE.md: cli-app/codex/AGENTS.md
-    ~/.agents/AGENTS.md: cli-app/codex/AGENTS.md
-    ~/.config/opencode/AGENTS.md: cli-app/codex/AGENTS.md
-    ~/.minimax/AGENTS.md: cli-app/codex/AGENTS.md
-    ~/.dsh/AGENTS.md: cli-app/codex/AGENTS.md
+    ~/.codex/AGENTS.md: AGENTS.md
+    ~/.claude/CLAUDE.md: AGENTS.md
+    ~/.agents/AGENTS.md: AGENTS.md
+    ~/.gemini/GEMINI.md: AGENTS.md
+    ~/.config/opencode/AGENTS.md: AGENTS.md
+    ~/.minimax/AGENTS.md: AGENTS.md
+    ~/.dsh/AGENTS.md: AGENTS.md
 
     ~/.agents/skills:
       path: skills/*

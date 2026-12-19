@@ -24,9 +24,13 @@
 
     ~/.config/systemd: system/WSL2/systemd
 
-    ~/.codex/AGENTS.md: cli-app/codex/AGENTS.md
-    ~/.claude/CLAUDE.md: cli-app/codex/AGENTS.md
-    ~/.agents/AGENTS.md: cli-app/codex/AGENTS.md
+    ~/.codex/AGENTS.md: AGENTS.md
+    ~/.claude/CLAUDE.md: AGENTS.md
+    ~/.agents/AGENTS.md: AGENTS.md
+    ~/.gemini/GEMINI.md: AGENTS.md
+    ~/.config/opencode/AGENTS.md: AGENTS.md
+    ~/.minimax/AGENTS.md: AGENTS.md
+    ~/.dsh/AGENTS.md: AGENTS.md
 
     ~/.agents/skills:
       path: skills/*
