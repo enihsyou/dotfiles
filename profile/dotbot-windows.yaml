@@ -39,9 +39,13 @@
     ~/.config/fastfetch/config.jsonc: cli-app/fastfetch/config.jsonc
     ~/.codex/hooks: cli-app/codex/hooks
     ~/.codex/rules: cli-app/codex/rules
-    ~/.codex/AGENTS.md: cli-app/codex/AGENTS.md
-    ~/.claude/CLAUDE.md: cli-app/codex/AGENTS.md
-    ~/.agents/AGENTS.md: cli-app/codex/AGENTS.md
+    ~/.codex/AGENTS.md: AGENTS.md
+    ~/.claude/CLAUDE.md: AGENTS.md
+    ~/.agents/AGENTS.md: AGENTS.md
+    ~/.gemini/GEMINI.md: AGENTS.md
+    ~/.config/opencode/AGENTS.md: AGENTS.md
+    ~/.minimax/AGENTS.md: AGENTS.md
+    ~/.dsh/AGENTS.md: AGENTS.md
 
     ~/AppData/Roaming/AutoDarkMode/scripts.yaml: gui-app/AutoDarkMode/scripts.yaml
 
