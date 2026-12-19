@@ -22,6 +22,9 @@ show_milliseconds = true
 show_notifications = false
 min_time_to_notify = 15_000
 
+[docker_context]
+disabled = true
+
 [fill]
 symbol = ' '
 style = ''
@@ -30,8 +33,16 @@ style = ''
 symbol = " " # nf-oct-git_branch
 
 [git_status]
-deleted = "" # nf-cod-close
-ignore_submodules = true
+disabled = true
+
+[nodejs]
+disabled = true
+
+[package]
+disabled = true
+
+[python]
+disabled = true
 
 [status]
 disabled = false
@@ -41,3 +52,6 @@ symbol = "❗️"
 [time]
 disabled = false
 format = "[$time]($style) "
+
+[username]
+disabled = true

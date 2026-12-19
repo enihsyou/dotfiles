@@ -25,3 +25,7 @@ system/WSL2/systemd/user/clawdbot-gateway.service
 
 # https://github.com/orange-the-weak/codex-auto-model-router
 cli-app/codex/agents/codex-auto-model-*.toml
+
+# Python
+*.egg-info/
+__pycache__/

@@ -41,10 +41,17 @@
     ~/.codex/rules: cli-app/codex/rules
     ~/.codex/AGENTS.md: cli-app/codex/AGENTS.md
     ~/.claude/CLAUDE.md: cli-app/codex/AGENTS.md
+    ~/.agents/AGENTS.md: cli-app/codex/AGENTS.md
 
     ~/AppData/Roaming/AutoDarkMode/scripts.yaml: gui-app/AutoDarkMode/scripts.yaml
 
     ~/.wslconfig: system/WSL2/.wslconfig
+
+    ~/.agents/skills:
+      path: skills/*
+      glob: true
+      exclude:
+        - skills/README.md
 
 # shell on Windows is Command Prompt (cmd), command is executed with subprocess.call(shell=True)
 # thus, command string must stay within the same line, I recommend use ">" for
@@ -58,6 +65,8 @@
   - description: Run the initial setup script for Windows
     # powershell is Windows PowerShell 5.x, not pwsh for initinalization reasons
     command: powershell -ExecutionPolicy Bypass -File system/Windows/initial-setup.ps1
+  - description: Install git-ai-commit
+    command: uv tool install --editable --force cli-app/git/git-ai-commit
   - description: Link personal skills after Skillshare Hub is initialized
     command: >-
       if exist "%APPDATA%\skillshare\config.yaml" if not exist "%APPDATA%\skillshare\skills\_dotfiles" skillshare link "%CD%\skills" --name _dotfiles --enable -g
