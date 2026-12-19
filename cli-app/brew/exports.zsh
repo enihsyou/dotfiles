@@ -23,6 +23,7 @@ export HOMEBREW_NO_BOTTLE_SOURCE_FALLBACK=1
 # 2026-11-06 临时先开启
 export HOMEBREW_API_DOMAIN="https://mirrors.cernet.edu.cn/homebrew-bottles/api"
 export HOMEBREW_BOTTLE_DOMAIN="https://mirrors.cernet.edu.cn/homebrew-bottles"
+export HOMEBREW_ARTIFACT_DOMAIN="https://gh-proxy.org"
 
 # set temp folder into ram disk
 if [[ -e /Volumes/RAM ]]; then

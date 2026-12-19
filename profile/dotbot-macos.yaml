@@ -24,6 +24,18 @@
     ~/.gitconfig-platform: cli-app/git/gitconfig-posix.ini
     ~/.config/bat/config: cli-app/bat/config.cfg
 
+    ~/.codex/AGENTS.md: cli-app/codex/AGENTS.md
+    ~/.claude/CLAUDE.md: cli-app/codex/AGENTS.md
+    ~/.agents/AGENTS.md: cli-app/codex/AGENTS.md
+
+    ~/.agents/skills:
+      path: skills/*
+      glob: true
+      exclude:
+        - skills/README.md
+
 - shell:
   - description: Run the initial setup script for macOS
     command: bash system/macOS/initial-setup.sh
+  - description: Install git-ai-commit
+    command: uv tool install --editable --force cli-app/git/git-ai-commit
