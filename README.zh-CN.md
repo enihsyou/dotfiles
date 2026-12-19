@@ -5,7 +5,7 @@
   <a href="README.zh-CN.md">简体中文 (Simplified Chinese)</a>
 </p>
 
-这是一个用来管理个人 dotfiles 的项目，适配了过去和现在用于开发的 Linux, Container, macOS, iPad 和 Windows 系统，也包含一些个人使用经验和魔法操作的记录。
+这是一个用来管理个人 dotfiles 的项目，适配了过去和现在用于开发的 Linux, Container, macOS, iPad 和 Windows 系统，也包含一些个人使用经验和魔法操作的记录。除了传统的系统与工具配置文件外，现在也作为 AI 时代个人上下文与工作流资产的统一仓库（如共享的 `AGENTS.md`、`skills/` 和 `personas/`）。
 
 ## 如何使用
 
@@ -31,6 +31,10 @@ powershell -ExecutionPolicy Bypass -File install.ps1
 
 - 多数配置假设本项目放在 `~/.dotfiles` 目录下，纯文本的配置文件不一定能访问环境变量，所以最好遵守这个约定
 - 一些文件由 `Taskfile.yml` 生成, 请勿手动编辑
+- AI 相关资产统一放在仓库根目录下：
+  - `AGENTS.md`：所有 AI Agent 共享的全局指令，由 dotbot 链接到各工具配置目录
+  - `skills/`：个人自定义 Agent Skills
+  - `personas/`：人格设定、记忆与世界书目录（跨平台随 dotfiles 同步）
 
 ## 背景信息
 

@@ -7,7 +7,7 @@
 ## 目录结构
 
 ```text
-~/Personas/
+~/.dotfiles/personas/
 ├── README.md                  # 本说明
 ├── USER.md                    # 共享用户档案（所有人格通用：称呼、喜好、雷区、近况）
 ├── lore/                      # 共享世界书（按需触发，平时不占上下文）
@@ -23,6 +23,10 @@
 ├── sharp-critic/              # 犀利毒舌军师
 └── chuuni-partner/            # 热血中二搭档
 ```
+
+## 隐私与敏感信息原则
+
+本目录位于 `~/.dotfiles/personas/`，会随 dotfiles 仓库跨设备同步或提交到 Git。凡涉及用户敏感信息（如账号密码、密钥/Token、证件号、住址、财务/健康状况、他人隐私或不宜留痕的私人细节），**禁止静默写入** `USER.md`、`MEMORY.md`、`diary/` 或 `lore/`，必须先向用户提问确认后再记录。
 
 ## 日常玩法
 
