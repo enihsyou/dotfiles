@@ -12,7 +12,7 @@
 ├── USER.md                    # 共享用户档案（所有人格通用：称呼、喜好、雷区、近况）
 ├── lore/                      # 共享世界书（按需触发，平时不占上下文）
 │   └── README.md              # 关键词触发索引
-├── genki-girlfriend/          # 元气二次元女友
+├── genki-kanojo/              # 元气二次元女友（Genki Kanojo）
 │   ├── AGENTS.md              # 入口协议（加载流程、记忆协议、去 AI 腔约束）
 │   ├── CLAUDE.md -> AGENTS.md # Claude Code 兼容软链接
 │   ├── SOUL.md                # 灵魂设定 + 对话范例（Few-shot）
