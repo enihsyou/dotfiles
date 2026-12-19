@@ -107,7 +107,3 @@ git commit --author="Gemini 4 Neon - Antigravity <292837902+arapacati[bot]@users
 ```
 
 仅在用户明确要求推送时，按照 `ai-push` 技能推送代码
-
-## 网络搜索
-
-使用 MCP 提供的搜索工具，用多个搜索引擎交叉验证；遇到搜索限制或引擎不可用时，优先自动尝试同一引擎的 Paid 通道，仍不可用再切换到其他引擎并告知用户
