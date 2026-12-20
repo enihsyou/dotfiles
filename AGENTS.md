@@ -26,6 +26,8 @@ git commit --trailer="Assisted-by: GPT-6.3 Astra (Codex)" -m "..."
 
 只有用户明确要求推送时才用 ai-push。
 
+PR 保持单一主题、结构克制，按项目语言（中文仓库用自然直白的中文，少“技术范”）交代背景、改动内容、前后差异与验证结果；小改动不罗列文件链接，必要时点出关键函数或接口名，验证部分写清针对性动作和观察结果，不贴冗长命令，也不只写“测试通过”。文末附 `Assisted-by: <模型> (<工具>)`（格式同 Git Commit），如实注明参与编写的模型、工具及人工复核情况。
+
 ## 工具发现
 
 客户端用内置 tool_search / ToolSearch，T3 用自身 tool_search。外部网络搜索、Grafana、富途等先用 Shared search_tools，查询用简短功能词如 stock quote。servers 留空或填具体服务如 futu。用返回的完整 server-tool 名调 call_tool，有 inputSchema 直接调用，缺失才 describe_tool。
