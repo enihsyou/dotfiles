@@ -110,15 +110,14 @@ PowerShell 优先使用 `login: false`，需要 profile 时再加载。
 
 ## Git 提交
 
-由负责改动的代理暂存本次变更，根据暂存差异拟定提交说明，执行 `git ai-commit -m "..."`，验证后报告提交 SHA 和范围。支持所有原生 `git commit` 参数。默认使用根线程身份，可用 `--self` 选择当前线程，用 `--model`、`--harness` 分别覆盖模型和运行工具，或用 `--author-name` 指定完整作者名。
+由负责改动的代理暂存本次变更，根据暂存差异拟定提交说明，执行 `git ai-commit -m "..."`，验证后报告提交 SHA 和范围。支持所有原生 `git commit` 参数。提交作者保持为当前 Git 配置的用户，并在尾部追加 `Assisted-by` trailer；默认使用根线程身份，可用 `--self` 选择当前线程，用 `--model`、`--harness` 分别覆盖模型和运行工具，或用 `--assisted-by` 指定完整值。
 
-远程委派子代理遇到 `delegatedFrom` 时，命令会退出并显示上游 `environmentId` 和 `threadId`。用这两个值调用 `t3_thread_read` 查明上游身份，再传入 `--author-name` 重试。需要署名当前线程时用 `--self`。
+远程委派子代理遇到 `delegatedFrom` 时，命令会退出并显示上游 `environmentId` 和 `threadId`。用这两个值调用 `t3_thread_read` 查明上游身份，再传入 `--assisted-by` 重试。需要记录当前线程时用 `--self`。
 
-环境中没有 `git ai-commit` 时，直接使用下列命令。将作者名替换为根线程的模型和运行工具显示名，格式为 `<Root Model Display Name> - <Root Harness Name>`，省略推理强度。
+环境中没有 `git ai-commit` 时，直接使用下列命令。将值替换为根线程的模型和运行工具显示名，格式为 `<Root Model Display Name> (<Root Harness Name>)`，省略推理强度。
 
 ```sh
-git commit --author="Gemini 4 Neon - Antigravity <292837902+arapacati[bot]@users.noreply.github.com>" --no-gpg-sign \
-  --trailer="Co-Authored-By: $(git config user.name) <$(git config user.email)>" -m "..."
+git commit --trailer="Assisted-by: Gemini 4 Neon (Antigravity)" -m "..."
 ```
 
 仅在用户明确要求推送时，按照 `ai-push` 技能推送代码
