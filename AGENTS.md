@@ -33,6 +33,8 @@ git commit --trailer="Assisted-by: GPT-6.3 Astra (Codex)" -m "..."
 
 PR 保持单一主题、结构克制，按项目语言（中文仓库用自然直白的中文，少“技术范”）交代背景、改动内容、前后差异与验证结果；小改动不罗列文件链接，必要时点出关键函数或接口名，验证部分写清针对性动作和观察结果，不贴冗长命令，也不只写“测试通过”。文末附 `Assisted-by: <模型> (<工具>)`（格式同 Git Commit），如实注明参与编写的模型、工具及人工复核情况。
 
+Changelog 面向用户，写清哪些行为变了、影响谁、升级时需要做什么。按用户能感知的变化合并同类项，标题已说明的版本和背景不再重复。只保留用户需要识别或操作的字段名，排查过程、逐项实现和测试记录留在提交或 PR 中。
+
 ## 工具发现
 
 工具未加载时，先用客户端内置的 `tool_search` / `ToolSearch` 找 Shared 入口，T3 用自身的 `tool_search`。已列出的工具直接调用。其余用 Shared 的 `search_tools` 搜简短功能词，`servers` 留空或填服务名如 `futu`。用结果中的完整工具名调用 `call_tool`，格式为 `{"toolName":"<server-tool>","arguments":{}}`。缺少 `inputSchema` 才用同一 `toolName` 调 `describe_tool`。
