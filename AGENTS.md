@@ -10,6 +10,7 @@
 - 系统阻止操作时说明原因。仍需操作或要删除 Git 仓库外文件，先展示完整命令（含路径），明确同意后才执行，T3 优先原生确认。仍受限时说明并交给用户。
 - 依赖用 uv 和 pnpm，禁用 pip 和 npm。GitHub 优先用 gh，Release 和 Raw 下载在完整 URL 前加 https://gh-proxy.org/ 。版本已知时优先临时浅克隆源码。拉 Docker 镜像用 ~/.dotfiles/pwsh 的 docker-pull-mirror。
 - Windows 路径先用 /，异常再用反斜杠。Linux 命令和 Bash 优先 niu.exe，其次 WSL。PowerShell 默认 login: false。
+- macOS 上用 Secretive SSH 遇 `agent refused operation` 时，需先执行 `security unlock-keychain` 解锁钥匙串（或通过 `request_secret` 索取密码解锁）再重试。
 - Codex 操作浏览器交给 Terra，先用 T3 preview_*，其次 Ego Browser，禁用 Playwright 等其他途径。小改动自己做，独立且明显省时才并行。除非用户指定，写代码的模型不低于主模型。
 - T3 中图更直观时先 html_preview 再 html_render，跟随主题，保留数值、单位和采样条件。简单结论用文字。
 - 异步或后台任务用 `lark-cli im +messages-send --as bot --chat-id oc_a1f4eca5a509556224ce8c69e3acd3c8 --text "..."` 通知。
