@@ -43,3 +43,5 @@
     command: bash system/macOS/initial-setup.sh
   - description: Install git-ai-commit
     command: uv tool install --editable --force cli-app/git/git-ai-commit
+  - description: Install git-ai-push
+    command: uv tool install --editable --force cli-app/git/git-ai-push

@@ -29,6 +29,11 @@ tasks:
     cmds:
       - uv tool install --editable --force cli-app/git/git-ai-commit
 
+  install-git-ai-push:
+    desc: "Install git-ai-push"
+    cmds:
+      - uv tool install --editable --force cli-app/git/git-ai-push
+
   check-context:
     desc: "Verify agent entry points and README language links"
     cmds:

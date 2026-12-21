@@ -71,6 +71,8 @@
     command: powershell -ExecutionPolicy Bypass -File system/Windows/initial-setup.ps1
   - description: Install git-ai-commit
     command: uv tool install --editable --force cli-app/git/git-ai-commit
+  - description: Install git-ai-push
+    command: uv tool install --editable --force cli-app/git/git-ai-push
   - description: Link personal skills after Skillshare Hub is initialized
     command: >-
       if exist "%APPDATA%\skillshare\config.yaml" if not exist "%APPDATA%\skillshare\skills\_dotfiles" skillshare link "%CD%\skills" --name _dotfiles --enable -g
