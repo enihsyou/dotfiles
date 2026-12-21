@@ -35,4 +35,8 @@ PR 保持单一主题、结构克制，按项目语言（中文仓库用自然�
 
 ## 工具发现
 
-客户端用内置 tool_search / ToolSearch，T3 用自身 tool_search。外部网络搜索、Grafana、富途等先用 Shared search_tools，查询用简短功能词如 stock quote。servers 留空或填具体服务如 futu。用返回的完整 server-tool 名调 call_tool，有 inputSchema 直接调用，缺失才 describe_tool。
+工具未加载时，先用客户端内置的 `tool_search` / `ToolSearch` 找 Shared 入口，T3 用自身的 `tool_search`。已列出的工具直接调用。其余用 Shared 的 `search_tools` 搜简短功能词，`servers` 留空或填服务名如 `futu`。用结果中的完整工具名调用 `call_tool`，格式为 `{"toolName":"<server-tool>","arguments":{}}`。缺少 `inputSchema` 才用同一 `toolName` 调 `describe_tool`。
+
+- 网页搜索优先用 Shared，每次先选一个引擎。事实、新闻、日期或限定域名用 Tavily，技术文档、代码示例或特定页面用 Exa，同一研究目标下组合多个查询用 Parallel。结果不足或需要独立交叉验证时再换引擎。
+- 已知 URL 直接搜「网页正文提取」，读全文用 `exa-web_fetch_exa`，按问题摘录用 `parallel-web_fetch`。缺少视觉能力时搜 `OCR`。
+- 查指标、看板和告警用只读 Grafana（如 `grafana alert`），改看板用管理员 GCX。行情复盘用富途（如「历史K线」「最近 N 根K线」），实时行情走其他 API。
