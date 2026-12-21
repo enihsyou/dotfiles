@@ -13,3 +13,7 @@ dependencies = [
 
 [project.scripts]
 git-ai-push = "git_ai_push:main"
+git-credential-ai-push = "git_ai_push:credential"
+
+[tool.setuptools]
+py-modules = ["git_ai_push"]

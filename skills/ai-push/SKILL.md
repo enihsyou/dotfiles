@@ -9,4 +9,4 @@ Only on explicit request, run from the repository:
 git ai-push origin HEAD
 ```
 
-See `git ai-push -h` for options. Use `--workflows` when updating GitHub Actions workflows. Use only authorized refs and flags. Never obtain, print or embed the token yourself. If the command fails, stop and report it. Do not retry with another identity.
+Arguments pass through to `git push`. Use only authorized refs and flags. Never obtain, print or embed the token yourself. If the command fails, stop and report it. Do not retry with another identity.
