@@ -1,6 +1,6 @@
 ---
 name: ai-push
-description: Push Git commits to a GitHub remote with the Arapacati installation token. Use only when the user explicitly asks an AI assistant to perform git push.
+description: Push Git commits with the GitHub App selected by ai-push.app (default arapacati). Use only when the user explicitly asks an AI assistant to perform git push.
 ---
 
 Only on explicit request, run from the repository:

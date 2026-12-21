@@ -1,4 +1,4 @@
-"""Run git push as the Arapacati GitHub App.
+"""Run git push as the GitHub App selected by ai-push.app (default: arapacati).
 
 Examples:
     # Use the same remote and refspec defaults as git push
@@ -8,7 +8,12 @@ Examples:
     $ git ai-push --force-with-lease origin HEAD
 
     # One-time setup from this directory with a GitHub App private key
-    $ uv run --no-project --with-editable . python setup/import_key.py /path/to/app.pem
+    $ uv run --no-project --with-editable . python setup/import_key.py 123456 /path/to/app.pem
+    $ git config --global ai-push.app my-bot
+
+    # Override for one repository or one push
+    $ git config --local ai-push.app company-bot
+    $ git -c ai-push.app=my-bot ai-push --dry-run
 """
 
 import json
@@ -21,19 +26,22 @@ from http.client import HTTPSConnection
 
 import jwt
 
-SERVICE = "git-ai-push/arapacati"
-
 
 def main():
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_TRACE")}
     env.pop("GIT_CURL_VERBOSE", None)
     env.update(GIT_TERMINAL_PROMPT="0", GIT_ALLOW_PROTOCOL="https", GIT_ASKPASS="", SSH_ASKPASS="")
     return subprocess.call([
-        "git", "-c", "url.https://github.com/.insteadOf=git@github.com:",
+        "git",
+        "-c", "url.https://github.com/.insteadOf=git@github.com:",
         "-c", "url.https://github.com/.insteadOf=ssh://git@github.com/",
-        "-c", "credential.helper=", "-c", "credential.helper=ai-push",
-        "-c", "core.askPass=", "-c", "credential.useHttpPath=true", "-c", "http.extraHeader=",
-        "-c", "http.https://github.com/.extraHeader=", "-c", "http.followRedirects=false",
+        "-c", "credential.helper=",
+        "-c", "credential.helper=ai-push",
+        "-c", "core.askPass=",
+        "-c", "credential.useHttpPath=true",
+        "-c", "http.extraHeader=",
+        "-c", "http.https://github.com/.extraHeader=",
+        "-c", "http.followRedirects=false",
         "push", *sys.argv[1:],
     ], env=env)
 
@@ -82,9 +90,12 @@ def credential():
     if not match or match[2] in (".", ".."):
         sys.exit("expected a GitHub owner/repository")
     owner, repo = match.groups()
-    raw = keyring().get_password(SERVICE, "arapacati")
+    slug = subprocess.check_output(
+        ["git", "config", "--default", "arapacati", "--get", "ai-push.app"], text=True
+    ).strip()
+    raw = keyring().get_password(f"git-ai-push/{slug}", slug)
     if not raw:
-        sys.exit("Run setup/import_key.py first")
+        sys.exit(f"No key for {slug}. Run setup/import_key.py first")
     app = app_jwt(raw)
     installation = api(f"/repos/{owner}/{repo}/installation", app)
     permissions = {"contents": "write"}
