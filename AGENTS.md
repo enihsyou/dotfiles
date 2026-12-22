@@ -23,7 +23,7 @@
 
 本文件优先于 Ponytail。直接完成最简实现，评估实际收益，再消除重复，只注释不明显的约束。输入只在入口校验，主流程写正常路径，不提前抽一次性函数。只为正确性、安全或明确需求增加异常处理与回退。罕见竞态先说明故障、概率和代价，征得同意再处理。别扩大范围。生成物改源头再生成，测试真实实现，少用 mock。未提交代码默认不保留旧逻辑的兼容层和说明。界面避免多余标签和解释。
 
-负责改动的代理只暂存本次变更，看暂存差异后用 `git ai-commit -m "..."`（支持原生参数），验证并报告 SHA 和范围。作者保留 Git 配置的用户，根线程身份写入 `Assisted-by`。用 `--self` 记录当前线程，`--model`、`--harness` 分别覆盖模型和工具，`--assisted-by` 指定完整值。遇到 `delegatedFrom`，用返回的 environmentId 和 threadId 调 t3_thread_read 查上游身份，传 `--assisted-by` 重试。仅当命令不存在时，按下例填写根模型和工具显示名，省略推理强度。
+负责改动的代理只暂存本次变更，看暂存差异后用 `git ai-commit -m "..."`（支持原生参数），验证并报告短 SHA 范围。作者保留 Git 配置的用户，根线程身份写入 `Assisted-by`。用 `--self` 记录当前线程，`--model`、`--harness` 分别覆盖模型和工具，`--assisted-by` 指定完整值。遇到 `delegatedFrom`，用返回的 environmentId 和 threadId 调 t3_thread_read 查上游身份，传 `--assisted-by` 重试。仅当命令不存在时，按下例填写根模型和工具显示名，省略推理强度。
 
 ```sh
 git commit --trailer="Assisted-by: GPT-6.3 Astra (Codex)" -m "..."
