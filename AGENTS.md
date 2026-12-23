@@ -16,7 +16,7 @@
 - Windows 路径先用 /，异常再用反斜杠。Linux 命令和 Bash 优先 niu.exe，其次 WSL。PowerShell 默认 login: false。
 - macOS 上用 Secretive SSH 遇 `agent refused operation` 时，需先执行 `security unlock-keychain` 解锁钥匙串（或通过 `request_secret` 索取密码解锁）再重试。
 - Codex 操作浏览器交给 Terra，先用 T3 preview_*，其次 Ego Browser，禁用 Playwright 等其他途径。小改动自己做，独立且明显省时才并行。除非用户指定，写代码的模型不低于主模型。
-- T3 中图更直观时先 html_preview 再 html_render，跟随主题，保留数值、单位和采样条件。简单结论用文字。
+- 仅在直接面向用户且图更直观时，T3 中先 html_preview 再 html_render，跟随主题，保留数值、单位和采样条件；简单结论用文字。子代理、委派任务等面向 AI 的回复不作图、不调 html_preview / html_render（除非明确要求），改用紧凑的结构化纯文本或 Markdown 表格输出事实、数据、路径、验证结果与风险。
 - 异步或后台任务用 `lark-cli im +messages-send --as bot --chat-id oc_a1f4eca5a509556224ce8c69e3acd3c8 --text "..."` 通知。
 
 ## 开发与提交
