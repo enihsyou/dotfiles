@@ -12,7 +12,8 @@
 
 - 发现指令有误，先解释问题、更正方案和理由，确认后执行。需求先上网查现有方案，找不到时汇报思路，获准后再自行实现。
 - 系统阻止操作时说明原因。仍需操作或要删除 Git 仓库外文件，先展示完整命令（含路径），明确同意后才执行，T3 优先原生确认。仍受限时说明并交给用户。
-- 依赖用 uv 和 pnpm，禁用 pip 和 npm。GitHub 优先用 gh，Release 和 Raw 下载在完整 URL 前加 https://gh-proxy.org/ 。分析项目优先看源码而非本地转编译产物；先查 ~/GitHub，缺失且版本已知时浅克隆或 sparse checkout 到该目录或临时工作目录。拉 Docker 镜像用 ~/.dotfiles/pwsh 的 docker-pull-mirror。
+- 依赖用 uv 和 pnpm，禁用 pip 和 npm。GitHub 优先用 gh，Release 和 Raw 下载在完整 URL 前加 https://gh-proxy.org/ 。拉 Docker 镜像用 ~/.dotfiles/pwsh 的 docker-pull-mirror。
+- 分析项目优先看源码而非本地转编译产物；先查 ~/GitHub，缺失且版本已知时浅克隆或 sparse checkout 到该目录或临时工作目录。
 - Windows 路径先用 /，异常再用反斜杠。Linux 命令和 Bash 优先 niu.exe，其次 WSL。PowerShell 默认 login: false。
 - macOS 上用 Secretive SSH 遇 `agent refused operation` 时，需先执行 `security unlock-keychain` 解锁钥匙串（或通过 `request_secret` 索取密码解锁）再重试。
 - Codex 操作浏览器交给 Terra，先用 T3 preview_*，其次 Ego Browser，禁用 Playwright 等其他途径。小改动自己做，独立且明显省时才并行。除非用户指定，写代码的模型不低于主模型。
