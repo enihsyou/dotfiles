@@ -14,7 +14,11 @@
     ~/.zshrc: shell/zsh/zshrc.zsh
     ~/.bashrc: shell/bash/bashrc.sh
 
+    ~/.bunfig.toml: language/bun/bunfig-posix.toml
     ~/Library/Application Support/go/env: language/go/macos.env
+    ~/.config/uv/uv.toml: language/uv/uv-posix.toml
+    ~/Library/Preferences/pnpm/config.yaml: language/pnpm/config-macos.yaml
+    ~/.config/pip/pip.conf: language/pip/pip-posix.conf
 
     ~/.editorconfig: .editorconfig
 
@@ -24,6 +28,8 @@
     ~/.gitconfig-platform: cli-app/git/gitconfig-posix.ini
     ~/.config/bat/config: cli-app/bat/config.cfg
 
+    ~/.codex/hooks: cli-app/codex/hooks
+    ~/.codex/rules: cli-app/codex/rules
     ~/.codex/AGENTS.md: AGENTS.md
     ~/.claude/CLAUDE.md: AGENTS.md
     ~/.agents/AGENTS.md: AGENTS.md
@@ -39,6 +45,11 @@
         - skills/README.md
 
 - shell:
+  - description: Link file with copy
+    # 如果 .npmrc 以符号链接引用，文件会被 npm 指令修改
+    command: |
+      [ -f "$HOME/.gitconfig-local" ] || cp "cli-app/git/gitconfig-local.example.ini" "$HOME/.gitconfig-local"
+      [ -f "$HOME/.npmrc" ] || cp "language/npm/npmrc-posix.ini" "$HOME/.npmrc"
   - description: Run the initial setup script for macOS
     command: bash system/macOS/initial-setup.sh
   - description: Install git-ai-commit

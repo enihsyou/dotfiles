@@ -1,0 +1,19 @@
+# pnpm user config
+# filepath: ~/Library/Preferences/pnpm/config.yaml
+# https://pnpm.io/11.x/settings
+
+globalBinDir: /Users/enihsyou/.local/bin
+
+# Disable update notifications, since v10 to v11 have lots of breaking changes
+# and future updates may also break things
+updateNotifier: false
+
+# Accept the risk of supply-chain attack from newly published versions
+minimumReleaseAge: 0
+minimumReleaseAgeStrict: false
+minimumReleaseAgeIgnoreMissingTime: true
+
+# Accept the risk of supply-chain attack from third-party builds
+dangerouslyAllowAllBuilds: true
+strictDepBuilds: false
+resolutionMode: highest
